@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>2화 은행 압류 대본 검수표 · 한영 10차 · 현관부터 사과문까지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #EEF2F1; --panel: #FFFFFF; --ink: #1B2624; --muted: #5E6E6A; --line: #D3DDDA;
+  --accent: #2C8C80; --accent-ink: #FFFFFF; --ok: #2F7D45; --warn: #B07A10; --bad: #B9402F;
+  --ok-bg: #E2F1E6; --warn-bg: #F7EDD6; --bad-bg: #F6E1DD; --chip: #E3EAE8;
+  --display: "Do Hyeon", "IBM Plex Sans KR", system-ui, sans-serif;
+  --body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #93A5A0; --line: #2B3835;
+  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E;
+  --ok-bg: #1D3326; --warn-bg: #3A2F17; --bad-bg: #3D211D; --chip: #24302D; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #93A5A0; --line: #2B3835;
+  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E;
+  --ok-bg: #1D3326; --warn-bg: #3A2F17; --bad-bg: #3D211D; --chip: #24302D; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px }
+.wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 16px }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px }
+h1 { font: 32px/1.1 var(--display); margin: 0; text-wrap: balance }
+.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px }
+.summary { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
+.pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); white-space: nowrap; text-decoration: none; color: var(--ink) }
+.pill b { font-variant-numeric: tabular-nums }
+.pill.ok { background: var(--ok-bg); color: var(--ok) } .pill.warn { background: var(--warn-bg); color: var(--warn) }
+a.pill:hover { outline: 1px solid var(--accent) }
+.themeBtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--body); cursor: pointer }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; display: grid; gap: 11px; min-width: 0 }
+h2 { font: 23px/1.25 var(--display); margin: 0 }
+h3 { font: 600 13px var(--body); letter-spacing: .04em; color: var(--muted); margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 13px }
+.meta b { color: var(--ink); font-weight: 600 }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
+.big { font: 54px/1 var(--display) } .big small { font: 20px var(--display); color: var(--muted) }
+.bar { height: 8px; border-radius: 99px; background: var(--chip); overflow: hidden } .bar i { display: block; height: 100% }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px }
+.rows li { display: grid; grid-template-columns: 84px 46px minmax(0, 1fr); gap: 4px 10px; align-items: center; font-size: 14px }
+.rows .nm { font-weight: 600 } .rows .sc { font: 500 13px var(--mono); text-align: right }
+.rows .why { grid-column: 1 / -1; color: var(--muted); font-size: 13px; margin-top: -2px }
+.lint { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px }
+.lint div { background: var(--chip); border-radius: 10px; padding: 8px 10px } .lint b { display: block; font: 600 18px var(--mono) } .lint span { font-size: 12px; color: var(--muted) }
+.actHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px }
+.actScore { font: 34px/1 var(--display) } .actScore small { font: 15px var(--display); color: var(--muted) }
+.gw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px }
+.gw ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
+.gw .g h4 { color: var(--ok) } .gw .w h4 { color: var(--warn) } h4 { margin: 0 0 3px; font: 600 12px var(--body) }
+.chk { font-size: 13px; color: var(--muted); background: var(--chip); border-radius: 9px; padding: 7px 10px }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px }
+.ln { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 7px 9px; border-radius: 9px; border: 1px solid transparent }
+.ln:hover { border-color: var(--line) } .ln.has { background: var(--warn-bg) }
+.ln .id { font: 500 12px var(--mono); color: var(--accent); padding-top: 2px } .ln .tx { font-size: 15.5px; line-height: 1.5 }
+.ln .tx .q { color: var(--accent) }
+.ko, .en, .speaker { display: block }
+.ko { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere }
+.speaker { color: var(--muted); font-size: 12px; margin-bottom: 2px }
+.ko + .en { font-size: 14px; margin-top: 4px; color: var(--muted) }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.jump a { color: var(--ink); text-decoration: none }
+.jump .pill:hover { text-decoration: underline }
+.card { scroll-margin-top: 16px }
+.own { display: inline-block; font: 600 10.5px var(--body); padding: 0 6px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); margin-left: 6px; vertical-align: 2px }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 9px; padding: 7px 12px; font: 600 13px var(--body); cursor: pointer }
+.btn:hover { border-color: var(--accent) } .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.btn.v-ok.on { background: var(--ok); border-color: var(--ok); color: var(--panel) } .btn.v-fix.on { background: var(--warn); border-color: var(--warn); color: var(--panel) }
+.btn.sm { padding: 3px 9px; font-size: 12px; border-radius: 8px }
+.decide { display: flex; flex-wrap: wrap; gap: 7px; align-items: center }
+.composer { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; grid-column: 1 / -1 }
+.cats { display: flex; flex-wrap: wrap; gap: 6px }
+.catBtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: 600 12px var(--body); cursor: pointer }
+.catBtn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+textarea { width: 100%; min-height: 60px; resize: vertical; font: 15px/1.5 var(--body); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink) }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
+.note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line) }
+.note.done { opacity: .55 } .note.done .txt { text-decoration: line-through }
+.note .tt { font: 500 12px var(--mono); color: var(--accent); background: var(--chip); border-radius: 7px; padding: 3px 7px }
+.note .cat { display: inline-block; font: 600 11px var(--body); padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); margin-bottom: 2px }
+.note .txt { white-space: pre-wrap; word-break: break-word; font-size: 14px } .note .acts { display: flex; gap: 5px }
+.titles { display: grid; gap: 6px } .titles .btn { text-align: left; font-size: 15px }
+.empty { color: var(--muted); font-size: 14px }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px } details ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--panel); padding: 9px 15px; border-radius: 999px; font: 600 13px var(--body); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 40 }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
+.btn:focus-visible, .catBtn:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+@media (max-width: 760px) {
+  h1 { font-size: 22px } .sub { font-size: 13px } .grid2, .gw { grid-template-columns: minmax(0, 1fr) }
+  .ln { grid-template-columns: 36px minmax(0, 1fr) } .ln .lnAct { grid-column: 1 / -1; justify-self: end }
+  .btn { min-height: 40px } .btn.sm { min-height: 34px } .note { grid-template-columns: auto minmax(0, 1fr) } .note .acts { grid-column: 1 / -1; justify-content: flex-end }
+  textarea { font-size: 16px }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DATA = {"id": "script-bank-foreclosure-d10", "film": "2화 은행 압류", "draft": "한영 10차 · 현관부터 사과문까지", "writer": "Codex", "checked_by": "3막 검토 · 녹음 전", "date": "2026-12-16", "source": "Andy Jiang · They Got The PERFECT Revenge On This Bank · 824만 회 · 좋아요 8.08%", "bilingual": true, "ko_seconds": 83, "revision": {"title": "영어 전편 2분 22초 → 수정안 약 1분 28초", "note": "현관에서 시작한 영어 영상과 비교했습니다. 원본 시각을 누르면 빠진 설명과 새 대사를 볼 수 있습니다. 수정안의 시간은 기존 녹음 속도로 계산한 예상치입니다.", "cuts": [{"time": "0:00.0–0:27.3", "name": "현금으로 산 집이라는 사실을 먼저", "reason": "집을 잘못 찾아왔다는 말을 듣자마자 그 이유를 알 수 있다. 초인종과 옷 색, 번지를 말로 짚는 대신 마지막 사과문에 필요한 이름만 남겼다.", "before": "A guy rings our doorbell. He hands me a notice. The bank's taking our house over missed payments. Oh, you've got the wrong house. I actually went outside in my red hoodie to help him find the place. Except the address on the notice matches the number on our door. Underneath the address are both our names. They even got our last name right, and I usually have to spell it twice. We'd already paid the full one hundred sixty-five thousand dollars without borrowing a dime. And we'd bought the place directly from the bank that wanted it back.", "lines": ["L01", "L02", "L03", "L04", "L05"]}, {"time": "0:38.9–1:00.1", "name": "첫 재판에 혼자 간 이유", "reason": "등기를 받은 사람과 답장을 기다린 과정을 빼도 사건을 따라갈 수 있다. 변호사 스물다섯 곳의 거절은 혼자 법정에 간 이유라 남겼다.", "before": "I called dozens of times. They kept telling me to catch up on my payments. I even wrote to the bank president by certified mail. At least I'd know somebody got it. The only response I ever got was a delivery receipt. I opened the phone book and crossed off law firms every time I got a no. I counted twenty-five. I went to court alone. When a lawyer finally agreed to help, I had one question.", "lines": ["L11", "L12", "L13"]}, {"time": "1:05.7–1:18.2", "name": "이번엔 누가 밀린 돈을 달라고 했나", "reason": "판결 뒤 다섯 달이 지난 이유를 드러내고 곧바로 이삿짐센터 번호를 묻는 전화로 넘어간다.", "before": "The bank dropped the case. The judge ordered them to pay our lawyer's bill of two thousand five hundred thirty-four dollars. Five months later, they still ignore every call and letter. One afternoon our lawyer calls me from the courthouse.", "lines": ["L15", "L16", "L17", "L18"]}, {"time": "1:25.7–1:43.9", "name": "경찰이 지점장 책상을 지목하기까지", "reason": "법원 허가와 변호사 인터뷰가 모두 가구를 가져갈 수 있다는 사실을 설명한다. 법원 허가를 남기고 앞서 대출번호를 요구한 지점장과 다시 마주치게 했다.", "before": "The judge had given the cops permission to take the bank's furniture and sell it to pay us. Friday morning, two cops and a moving truck pull up at the bank. Our lawyer tells reporters on his way in, I'm leaving the building with either cash, a check or a whole lot of furniture. The cops sit down across from the same manager I'd called.", "lines": ["L21", "L22", "L23", "L24"]}, {"time": "1:49.0–2:04.4", "name": "전화 한 통에서 수표까지", "reason": "지점장이 전화를 건다고 말했다. 문을 닫고 밖에서 기다리는 사람을 다시 소개하지 않고 한 시간 뒤의 결과를 보여 준다.", "before": "Hang on. Let me make a phone call. The cops ask our lawyer to step out and close the door. He waits outside with my wife and the movers while the manager calls his bosses. About an hour later, the cops come out with a check for five thousand seven hundred seventy-two dollars and eighty-eight cents.", "lines": ["L25", "L26"]}, {"time": "2:04.8–2:21.6", "name": "두 번째 수표를 빼고 사과문으로", "reason": "트럭이 빈 차로 떠난 뒤에 같은 보상을 한 번 더 보여 주던 장면을 뺐다. 은행이 경찰에게 건넨 총액과 부부가 받은 몫을 혼동하지 않도록 수취인을 밝혔다.", "before": "The bank had to pay for the cops and the movers, too. That truck went home empty. A few days later, I go pick up our share. I put the check in my pocket and walk out. We finally got a letter back from the bank. They were sorry it took so long to pay us. I checked our name first. This time they spelled it wrong.", "lines": ["L27", "L28", "L29", "L30"]}]}, "lint": {"words": 302, "sec237": 76, "sec225": 81, "spoken_sec": 81, "cast_sec": 88, "fk": 2.3, "avg": 8.9, "short": "47%", "dialogue": "43%", "fail": 0, "warn": 2, "note": "두 경고는 짧은 분량과 빨간 후드 언급 생략입니다. 옷은 화면에 보입니다. 금액을 읽으면 319단어로, 기존 전편의 실제 말속도와 쉼을 대입하면 약 88초입니다."}, "story_total": 85, "story_rows": [{"name": "첫 문장", "max": 15, "score": 13, "why": "첫 문장에 집을 잃을 위기가 나온다. 현금 매입이 밝혀지는 세 번째 줄까지는 흔한 연체 이야기로 들릴 수 있다."}, {"name": "위기", "max": 15, "score": 12, "why": "이미 집값을 다 낸 부부가 집을 잃을 위기다. 소송이 끝난 뒤에는 걸린 금액이 작아진다."}, {"name": "중반 전개", "max": 20, "score": 18, "why": "거절당한 횟수는 혼자 법정에 선 이유가 된다. 누가 서류를 내야 하는지, 누가 누구에게 돈을 달라고 하는지가 연달아 바뀐다."}, {"name": "상대의 저항", "max": 15, "score": 9, "why": "대출번호와 본점 승인이 같은 사람의 두 가지 거절 사유다. 책상이 지목되자 곧바로 물러난다."}, {"name": "반전", "max": 15, "score": 14, "why": "이삿짐차의 목적지를 먼저 오해하게 한다. 수표는 낭독의 약 83% 지점에 나오고 사과문에서 이름을 다시 확인한다."}, {"name": "개연성", "max": 10, "score": 9, "why": "법원 허가와 집행 비용을 남겨 돈을 받을 근거와 수표 액수의 차이를 설명했다. 두 장면의 지점장은 한 사람으로 각색했다."}, {"name": "화면 구성", "max": 10, "score": 10, "why": "집, 법원, 은행 세 장소와 네 목소리로 진행된다. 통지서와 사과문, 집행 명령서와 수표를 기존 장면에서 확인했다."}], "acts": [{"id": "act1", "name": "1막 · 초반부", "time": "0:00 ~ 0:25", "score": 90, "good": ["집을 잘못 찾았다고 확신한 이유가 다음 줄에 나온다.", "조회할 수 없다는 말에 우리 집은 잘도 찾았다고 받아친다."], "weak": ["통지서에 이름이 맞았다는 말을 너무 강조하면 마지막 농담이 예상된다."], "check": "집값을 현금으로 냈고 집을 판 곳도 같은 은행이다. 통지서에 부부 이름이 있어 지점장에게 항의한다.", "lines": [{"id": "L01", "text": "A guy hands me a notice saying the bank's taking our house over missed payments.", "owner": false, "role": "나", "ko": "웬 남자가 압류 통지서를 내밀었다. 대출금이 밀려서 은행이 우리 집을 가져간다는 거였다."}, {"id": "L02", "text": "\"Oh, you've got the wrong house.\"", "owner": false, "role": "나·대사", "ko": "“집 잘못 찾아오셨는데요.”"}, {"id": "L03", "text": "We'd bought the house from that same bank for $165,000 in cash.", "owner": false, "role": "나", "ko": "우린 그 은행에서 이 집을 샀다. 약 2억 2천만 원을 전부 현금으로 냈다."}, {"id": "L04", "text": "I was helping him find the right house when I spotted my wife's name next to mine.", "owner": false, "role": "나", "ko": "집을 찾아 주려고 통지서를 다시 봤다. 내 이름 옆에 아내 이름이 있었다."}, {"id": "L05", "text": "They'd even spelled our last name right.", "owner": false, "role": "나", "ko": "우리 성까지 철자가 딱 맞았다."}, {"id": "L06", "text": "So I call the branch manager.", "owner": false, "role": "나", "ko": "지점장한테 전화를 걸었다."}, {"id": "L07", "text": "\"What's your loan number?\"", "owner": false, "role": "지점장", "ko": "“대출번호 좀 불러 주시겠어요?”"}, {"id": "L08", "text": "\"We never took out a loan.\"", "owner": false, "role": "나·대사", "ko": "“대출을 받은 적이 없는데요.”"}, {"id": "L09", "text": "\"I can't look you up without a loan number.\"", "owner": false, "role": "지점장", "ko": "“대출번호 없이는 조회가 안 됩니다.”"}, {"id": "L10", "text": "\"You found my house just fine.\"", "owner": false, "role": "나·대사", "ko": "“우리 집은 잘만 찾으셨던데요?”"}], "words": 88}, {"id": "act2", "name": "2막 · 중반부", "time": "0:25 ~ 0:56", "score": 87, "good": ["법률사무소의 거절에서 첫 재판으로 바로 넘어간다.", "은행이 돈을 갚아야 할 차례가 된 뒤 이삿짐차 이야기가 나온다."], "weak": ["첫 재판과 변호사를 구한 뒤가 빠르게 바뀐다. 서류를 요구하자마자 은행이 취하했다고 단정하지 않는다."], "check": "혼자 출석한 뒤 변호사를 구한다. 은행의 소송 취하와 비용 결정, 다섯 달의 미지급이 집행으로 이어진다.", "lines": [{"id": "L11", "text": "Twenty-five law firms turned me down, so I went to court on my own.", "owner": false, "role": "나", "ko": "변호사 사무실 스물다섯 곳에서 거절당했다. 첫 재판엔 나 혼자 갔다."}, {"id": "L12", "text": "When I finally got a lawyer, I asked him,", "owner": false, "role": "나", "ko": "겨우 변호사를 구해서 물었다."}, {"id": "L13", "text": "\"How do I prove I never signed for a loan?\"", "owner": false, "role": "나·대사", "ko": "“대출 서류에 서명 안 한 걸 제가 어떻게 증명해요?”"}, {"id": "L14", "text": "\"Why don't we ask the bank to show us what you signed?\"", "owner": false, "role": "변호사", "ko": "“은행더러 내놓으라고 하죠. 서명하셨다는 그 서류요.”"}, {"id": "L15", "text": "The bank dropped the case, and the judge ordered them to pay our lawyer's bill of $2,534.", "owner": false, "role": "나", "ko": "은행은 소송을 취하했다. 판사는 우리 변호사비 약 340만 원을 은행이 내라고 했다."}, {"id": "L16", "text": "Five months later, I'm the one calling about a missed payment.", "owner": false, "role": "나", "ko": "다섯 달 뒤엔 내가 은행에 전화해서 밀린 돈을 달라고 했다."}, {"id": "L17", "text": "Then our lawyer calls me.", "owner": false, "role": "나", "ko": "하루는 변호사한테 전화가 왔다."}, {"id": "L18", "text": "\"You still have the number for the guys who moved you in?\"", "owner": false, "role": "변호사", "ko": "“이사 올 때 부른 이삿짐센터 번호, 아직 있어요?”"}, {"id": "L19", "text": "\"Hang on. We get to keep the house, right?\"", "owner": false, "role": "나·대사", "ko": "“잠깐만요. 우리 집은 지켰다면서요?”"}, {"id": "L20", "text": "\"You do. The truck's going to the bank.\"", "owner": false, "role": "변호사", "ko": "“그럼요. 트럭은 은행으로 갈 거예요.”"}], "words": 107}, {"id": "act3", "name": "3막 · 후반부", "time": "0:56 ~ 1:28", "score": 86, "good": ["경찰이 책상을 짚자 지점장이 전화하겠다고 말을 바꾼다.", "빈 트럭 다음에 사과문이 온다. 첫 통지서가 마지막 농담으로 이어진다."], "weak": ["변호사의 실제 인터뷰를 덜어내 그의 성격을 볼 기회는 줄었다.", "큰 수표는 경찰이 받는다. 부부가 총액을 받은 것처럼 보이지 않게 해야 한다."], "check": "법원 허가를 먼저 밝혔다. 본점에 건 전화와 한 시간 뒤의 지급을 붙이고, 집행 비용까지 포함됐다고 설명한다.", "lines": [{"id": "L21", "text": "The judge had given the cops permission to sell the bank's furniture to cover the bill.", "owner": false, "role": "나", "ko": "법원에서 은행 가구를 팔아 변호사비를 받아 내도 된다고 했다."}, {"id": "L22", "text": "While the movers wait outside, two cops sit down with the same manager who wanted my loan number.", "owner": false, "role": "나", "ko": "이삿짐 직원들이 밖에서 기다리는 동안 경찰 두 명이 지점장 앞에 앉았다. 나한테 대출번호를 묻던 그 사람이었다."}, {"id": "L23", "text": "\"I can't sign a check without approval from the main office.\"", "owner": false, "role": "지점장", "ko": "“본점 승인 없인 수표 못 끊습니다.”"}, {"id": "L24", "text": "\"All right. We'll start with this desk.\"", "owner": false, "role": "경찰", "ko": "“그럼 이 책상부터 빼겠습니다.”"}, {"id": "L25", "text": "\"Hang on. Let me make a phone call.\"", "owner": false, "role": "지점장", "ko": "“잠깐만요. 전화 한 통만 할게요.”"}, {"id": "L26", "text": "About an hour later, the bank hands the cops a check for $5,772.88.", "owner": false, "role": "나", "ko": "한 시간쯤 뒤에 은행이 경찰한테 약 770만 원짜리 수표를 건넸다."}, {"id": "L27", "text": "That covered the cops and the movers, too. The truck went home empty.", "owner": false, "role": "나", "ko": "집행비랑 이삿짐 비용까지 은행이 냈다. 트럭은 빈 차로 돌아갔다."}, {"id": "L28", "text": "The bank sent us a letter apologizing for the delay.", "owner": false, "role": "나", "ko": "은행에서 돈을 늦게 줘서 미안하다는 편지가 왔다."}, {"id": "L29", "text": "I checked our name first.", "owner": false, "role": "나", "ko": "난 우리 이름부터 확인했다."}, {"id": "L30", "text": "This time they spelled it wrong.", "owner": false, "role": "나", "ko": "이번엔 철자가 틀려 있었다."}], "words": 107}], "owner_edited": [], "titles": ["The Loan We Never Took Out 🏠", "Why My Lawyer Needed Movers 🚚", "My Bank Missed a Payment 💸"], "ko_titles": ["받지도 않은 대출이 밀렸다 🏠", "변호사가 이삿짐센터를 찾은 이유 🚚", "은행이 돈을 안 갚았다 💸"], "facts": ["대출 없이 은행에서 집을 165,000달러에 샀다. 뒤에 같은 은행에서 압류 소송 서류가 왔다.", "법률사무소 25곳이 수임을 거절했고 남편은 처음에 혼자 재판에 나갔다.", "은행이 소송을 취하했다. 법원이 결정한 변호사비 2,534달러가 다섯 달 동안 지급되지 않았다.", "집행 당일 보안관실 앞으로 발행된 5,772.88달러 수표에는 집행 비용과 이삿짐 비용이 포함됐다. 부부 몫은 별도였다. 은행 가구는 반출되지 않았다.", "은행의 지급 지연 사과문에 부부 이름이 잘못 적혔다. 틀린 철자는 확인되지 않았다.", "한국어는 앞서 확인한 2026년 12월 14일 기준 1달러당 1,331.50원과 9차의 반올림 방식을 유지했다."], "bridges": ["L01–10 · 집을 같이 찾아 주려는 반응과 통지서의 철자를 확인하는 과정, 지점장과의 대화는 재구성했다.", "L11–20 · 변호사와 주고받는 서명 이야기, 밀린 돈을 달라고 하는 통화와 이삿짐센터 번호를 묻는 대화는 각색이다.", "L21–30 · 통화 상대와 지점장을 한 사람으로 합쳤다. 책상을 지목한 대화와 사과문을 맨 마지막에 읽는 순서는 연출이다."], "sources": [["Andy Jiang 원작", "https://www.youtube.com/shorts/GaaLU5C7P2Q"], ["AP 보도", "https://www.sfgate.com/news/article/couple-threaten-bank-with-foreclosure-after-errors-2369087.php"], ["The News-Press 현장 취재", "https://www.jmlawfl.com/wp-content/uploads/sites/2868/2016/03/Bank-of-America-pays-debt-instead-of-losing-furniture-6.11.NP_.pdf"], ["CBS · 집행 과정", "https://www.cbsnews.com/news/couple-almost-forecloses-on-bank-of-america-06-06-2011/"], ["ABC · 사과문", "https://abcnews.com/Business/bank-america-florida-foreclosed-angry-homeowner-bofa/story?id=13775638"], ["원화 환산 기준", "https://fxticker.kr/bank"]]};
+const STORAGE_KEY = "hood-" + DATA.id + "-state";
+const THEME_KEY = "hood-review-theme";
+const CATS = ["말투", "개연성", "사실", "길이·속도", "기타"];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let state = { verdicts: {}, notes: [], title: null };
+let openLine = null, curCat = CATS[0];
+function applyTheme(t) { if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
+try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) {}
+let tt = null;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
+function enc(o) { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ""; b.forEach((x) => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function dec(s) { const p = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4); const bin = atob(p); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(u)); }
+function load() {
+  try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (r) state = Object.assign(state, r); } catch (e) {}
+  const h = location.hash.slice(1);
+  if (h.startsWith("s=")) { try { const inc = dec(h.slice(2)); const ids = new Set(state.notes.map((n) => n.id)); let a = 0;
+    (inc.notes || []).forEach((n) => { if (n && n.id && !ids.has(n.id)) { state.notes.push(n); a++; } });
+    Object.assign(state.verdicts, inc.verdicts || {}); if (inc.title != null) state.title = inc.title; save();
+    history.replaceState(null, "", location.pathname); setTimeout(() => toast(a ? `링크에서 메모 ${a}개를 불러왔어요.` : "링크의 검수 상태를 불러왔어요."), 250); } catch (e) {} }
+}
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+const allLines = DATA.acts.flatMap((a) => a.lines.map((l) => ({ ...l, act: a.id })));
+const lineById = (id) => allLines.find((l) => l.id === id);
+const color = (p) => p >= 0.85 ? "var(--ok)" : p >= 0.7 ? "var(--warn)" : "var(--bad)";
+function hl(t) { return esc(t).replace(/&quot;(.*?)&quot;/g, '<span class="q">&quot;$1&quot;</span>'); }
+
+function render() {
+  const L = DATA.lint, open = state.notes.filter((n) => !n.done).length;
+  const okN = DATA.acts.filter((a) => state.verdicts[a.id] === "ok").length, fixN = DATA.acts.filter((a) => state.verdicts[a.id] === "fix").length;
+  const dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  let h = `<header><div><h1>${esc(DATA.film)} 대본 검수표</h1>
+    <p class="sub">${esc(DATA.draft)} · 작성 ${esc(DATA.writer)} · ${esc(DATA.checked_by)} · ${esc(DATA.date)}<br>원작 · ${esc(DATA.source)}</p></div>
+    <div class="summary"><a class="pill" href="./">← WebGL 검수표</a><span class="pill ok">통과 <b>${okN}</b>/3</span><span class="pill warn">수정 <b>${fixN}</b></span><span class="pill">열린 메모 <b>${open}</b></span>
+    <button class="themeBtn" id="theme">${dark ? "라이트" : "다크"}</button></div></header>`;
+  if (DATA.bilingual) {
+    const clock = s => Math.floor(s/60) + "분 " + s%60 + "초";
+    h += `<nav class="jump" aria-label="대본 바로가기">${DATA.acts.map(a => `<a class="btn" href="#${a.id}">${esc(a.name)}</a>`).join("")}<a class="pill" href="#sources">실화와 각색</a>
+      <span class="sub">예상 낭독 · 한국어 ${clock(DATA.ko_seconds)} · 영어 ${clock(L.cast_sec ?? L.spoken_sec)} · 막별 시각은 영어 기준</span></nav>`;
+  }
+  if (DATA.revision) {
+    const rev = DATA.revision;
+    h += `<section class="card"><h2>${esc(rev.title)}</h2><p class="sub">${esc(rev.note)}</p>
+      ${rev.cuts.map(item => `<details><summary>${esc(item.time)} · ${esc(item.name)}</summary>
+        <p>${esc(item.reason)}</p><div class="gw">
+          <div class="w"><h4>현재 영상</h4><p lang="en">${esc(item.before)}</p></div>
+          <div class="g"><h4>수정안 · ${esc(item.lines.join(" / "))}</h4>
+          <p lang="en">${item.lines.map(id => esc(lineById(id).text)).join(" ")}</p></div>
+        </div></details>`).join("")}</section>`;
+  }
+  h += `<section class="grid2"><div class="card"><h3>스토리 점수 (100점 채점표)</h3><div class="big">${DATA.story_total}<small> / 100 · 기준 85</small></div>
+    <ul class="rows">${DATA.story_rows.map((r) => `<li><span class="nm">${esc(r.name)}</span><span class="sc">${r.score}/${r.max}</span>
+      <div class="bar"><i style="width:${r.score / r.max * 100}%;background:${color(r.score / r.max)}"></i></div><span class="why">${esc(r.why)}</span></li>`).join("")}</ul></div>
+    <div class="card"><h3>영어 대본 자동 검사</h3><div class="lint">
+      <div><b>${L.words}</b><span>단어</span></div><div><b>~${Math.floor(L.spoken_sec / 60)}:${String(L.spoken_sec % 60).padStart(2, "0")}</b><span>예상 낭독 (237 wpm)</span></div>
+      <div><b>${L.fk}</b><span>FK 난이도 (2.5–4.0)</span></div><div><b>${L.avg}</b><span>문장당 단어</span></div>
+      <div><b>${L.short}</b><span>짧은 문장</span></div><div><b>${L.dialogue}</b><span>대사 줄</span></div>
+      <div><b style="color:var(--ok)">${L.fail}</b><span>FAIL</span></div><div><b style="color:var(${L.warn ? "--warn" : "--ok"})">${L.warn}</b><span>WARN</span></div></div>
+      ${L.note ? `<p class="sub">${esc(L.note)}</p>` : ""}
+      <h3>막별 점수</h3><ul class="rows">${DATA.acts.map((a) => `<li><span class="nm">${esc(a.name.split(" · ")[0])}</span><span class="sc">${a.score}</span><div class="bar"><i style="width:${a.score}%;background:${color(a.score / 100)}"></i></div></li>`).join("")}</ul>
+      <h3>제목 고르기</h3><div class="titles">${DATA.titles.map((t, i) => `<button class="btn ${state.title === i ? "on" : ""}" data-title="${i}">${i + 1}. ${DATA.ko_titles ? esc(DATA.ko_titles[i]) + "<br>" : ""}${esc(t)}${i === 0 ? "  (추천)" : ""}</button>`).join("")}</div></div></section>`;
+  DATA.acts.forEach((a) => {
+    const v = state.verdicts[a.id];
+    h += `<section class="card" id="${a.id}"><div class="actHead"><div><h2>${esc(a.name)}</h2><div class="meta"><span>${esc(a.time)}</span><span><b>${a.words}</b> 단어</span></div></div>
+      <div class="actScore">${a.score}<small> / 100</small></div></div>
+      <div class="gw"><div class="g"><h4>좋은 점</h4><ul>${a.good.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div class="w"><h4>약점</h4><ul>${a.weak.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+      <div class="chk">3막 검사 · ${esc(a.check)}</div>
+      <ol class="lines">${a.lines.map((l) => {
+        const ns = state.notes.filter((n) => n.line === l.id && !n.done).length;
+        const ko = l.ko ? `<span class="speaker">${esc(l.role)}</span><span class="ko">${esc(l.ko)}</span>` : "";
+        let row = `<li class="ln ${ns ? "has" : ""}"><span class="id">${l.id}</span><span class="tx">${ko}<span class="en" lang="en">${hl(l.text)}${l.owner ? '<span class="own">대표 수정</span>' : ""}</span></span>
+          <span class="lnAct"><button class="btn sm" data-note="${l.id}">${ns ? "메모 " + ns : "메모"}</button></span>`;
+        if (openLine === l.id) row += `<div class="composer"><div class="cats">${CATS.map((c) => `<button class="catBtn ${c === curCat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("")}</div>
+          <textarea id="ntext" placeholder="${l.id}에 대한 메모 (예: 이 줄 더 자연스럽게)"></textarea><div class="decide"><button class="btn on" id="nsave">저장</button><button class="btn" id="ncancel">닫기</button></div></div>`;
+        return row + `</li>`; }).join("")}</ol>
+      <div class="decide"><button class="btn v-ok ${v === "ok" ? "on" : ""}" data-v="${a.id}:ok">이 막 통과</button><button class="btn v-fix ${v === "fix" ? "on" : ""}" data-v="${a.id}:fix">수정 필요</button></div></section>`;
+  });
+  const notes = state.notes.slice().sort((x, y) => x.line.localeCompare(y.line));
+  h += `<section class="card"><h3>메모 <span class="decide"><button class="btn sm on" id="copyMd">채팅용 복사 (${open}개)</button><button class="btn sm" id="copyLink">공유 링크</button></span></h3>
+    ${notes.length ? `<ul class="notes">${notes.map((n) => `<li class="note ${n.done ? "done" : ""}"><span class="tt">${n.line}</span><div><span class="cat">${esc(n.cat)}</span><div class="txt">${esc(n.text)}</div></div>
+      <span class="acts"><button class="btn sm" data-done="${n.id}">${n.done ? "되돌리기" : "완료"}</button><button class="btn sm" data-del="${n.id}">삭제</button></span></li>`).join("")}</ul>` : `<p class="empty">줄 옆의 [메모]를 눌러 남겨 주세요. 브라우저에 자동 저장되고, 끝나면 [채팅용 복사]로 한 번에 보내시면 됩니다.</p>`}</section>`;
+  h += `<section class="card" id="sources"><details><summary>보도로 확인한 사실</summary><ul>${DATA.facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
+    <details><summary>각색한 장면과 대사</summary><ul>${DATA.bridges.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
+    <div class="jump">${(DATA.sources || []).filter(([, url]) => url.startsWith("https://")).map(([name,url]) => `<a class="pill" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join("")}</div></section>`;
+  $("#app").innerHTML = h;
+  bind();
+}
+function bind() {
+  $("#theme").onclick = () => { const d = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    const n = d ? "light" : "dark"; applyTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) {} render(); };
+  document.querySelectorAll("[data-title]").forEach((b) => b.onclick = () => { const i = +b.dataset.title; state.title = state.title === i ? null : i; save(); render(); });
+  document.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { const [a, v] = b.dataset.v.split(":"); state.verdicts[a] = state.verdicts[a] === v ? undefined : v; save(); render(); });
+  document.querySelectorAll("[data-note]").forEach((b) => b.onclick = () => { openLine = openLine === b.dataset.note ? null : b.dataset.note; render(); setTimeout(() => $("#ntext")?.focus(), 30); });
+  document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => { curCat = b.dataset.cat; const t = $("#ntext").value; render(); $("#ntext").value = t; $("#ntext").focus(); });
+  const ns = $("#nsave"); if (ns) ns.onclick = () => { const t = $("#ntext").value.trim(); if (!t) { toast("메모 내용을 적어 주세요."); return; }
+    state.notes.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), line: openLine, cat: curCat, text: t, done: false }); openLine = null; save(); render(); toast("메모를 저장했어요."); };
+  const nc = $("#ncancel"); if (nc) nc.onclick = () => { openLine = null; render(); };
+  document.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => { const n = state.notes.find((x) => x.id === b.dataset.done); n.done = !n.done; save(); render(); });
+  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { state.notes = state.notes.filter((x) => x.id !== b.dataset.del); save(); render(); });
+  $("#copyMd").onclick = () => copy(md(), "채팅용 메모를 복사했어요! 그대로 붙여넣으세요.");
+  $("#copyLink").onclick = () => copy(`${location.origin}${location.pathname}#s=${enc(state)}`, "공유 링크를 복사했어요.");
+}
+function md() {
+  const out = [`[${DATA.film} 대본 검수 · ${DATA.draft}]`];
+  DATA.acts.forEach((a) => { const v = state.verdicts[a.id]; out.push(`- ${a.name}: ${v === "ok" ? "통과" : v === "fix" ? "수정 필요" : "미정"}`); });
+  if (state.title != null) out.push(`- 제목 ${state.title + 1}번 ${DATA.ko_titles ? DATA.ko_titles[state.title] + " / " : ""}${DATA.titles[state.title]}`);
+  const open = state.notes.filter((n) => !n.done);
+  if (open.length) { out.push("", "메모"); open.sort((x, y) => x.line.localeCompare(y.line)).forEach((n) => { const l = lineById(n.line); out.push(`- ${n.line} [${n.cat}] ${l?.ko ? l.ko + " / " : ""}"${l ? l.text : ""}" → ${n.text}`); }); }
+  return out.join("\n");
+}
+async function copy(s, m) { try { await navigator.clipboard.writeText(s); toast(m); } catch (e) { const t = document.createElement("textarea"); t.value = s; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); toast(m); } }
+load(); render();
+</script>
+</body>
+</html>
