@@ -6,104 +6,78 @@
 <meta name="robots" content="noindex, nofollow">
 <title>3화 NO PLATE 대본 검수표 · 한영 2차 · 개연성과 대화 흐름 · 녹음 전</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
+/* Owner 2026-12-22: "지금 너무 어지러워 ... 내가 진짜 봐야할 부분만 보이게".
+   Order: what to look at > the script > title and decision. Scores, checks and sources stay folded at the end. */
 :root {
   --bg: #EEF2F1; --panel: #FFFFFF; --ink: #1B2624; --muted: #5E6E6A; --line: #D3DDDA;
-  --accent: #2C8C80; --accent-ink: #FFFFFF; --ok: #2F7D45; --warn: #B07A10; --bad: #B9402F;
-  --ok-bg: #E2F1E6; --warn-bg: #F7EDD6; --bad-bg: #F6E1DD; --chip: #E3EAE8;
+  --accent: #22776D; --accent-ink: #FFFFFF; --ok: #2F7D45; --warn: #94650A; --bad: #B9402F; --note: #F7EDD6; --chip: #E3EAE8;
   --display: "Do Hyeon", "IBM Plex Sans KR", system-ui, sans-serif;
   --body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #93A5A0; --line: #2B3835;
-  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E;
-  --ok-bg: #1D3326; --warn-bg: #3A2F17; --bad-bg: #3D211D; --chip: #24302D; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #93A5A0; --line: #2B3835;
-  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E;
-  --ok-bg: #1D3326; --warn-bg: #3A2F17; --bad-bg: #3D211D; --chip: #24302D; color-scheme: dark }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #9DAFAA; --line: #2B3835;
+  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E; --note: #3A2F17; --chip: #24302D; color-scheme: dark } }
 * { box-sizing: border-box }
-body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); margin: 0;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px }
-.wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 16px }
-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px }
-h1 { font: 32px/1.1 var(--display); margin: 0; text-wrap: balance }
-.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px }
-.summary { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
-.pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); white-space: nowrap; text-decoration: none; color: var(--ink) }
-.pill b { font-variant-numeric: tabular-nums }
-.pill.ok { background: var(--ok-bg); color: var(--ok) } .pill.warn { background: var(--warn-bg); color: var(--warn) }
-a.pill:hover { outline: 1px solid var(--accent) }
-.themeBtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--body); cursor: pointer }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; display: grid; gap: 11px; min-width: 0 }
-h2 { font: 23px/1.25 var(--display); margin: 0 }
-h3 { font: 600 13px var(--body); letter-spacing: .04em; color: var(--muted); margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 13px }
-.meta b { color: var(--ink); font-weight: 600 }
-.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
-.big { font: 54px/1 var(--display) } .big small { font: 20px var(--display); color: var(--muted) }
-.bar { height: 8px; border-radius: 99px; background: var(--chip); overflow: hidden } .bar i { display: block; height: 100% }
-.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px }
-.rows li { display: grid; grid-template-columns: 84px 46px minmax(0, 1fr); gap: 4px 10px; align-items: center; font-size: 14px }
-.rows .nm { font-weight: 600 } .rows .sc { font: 500 13px var(--mono); text-align: right }
-.rows .why { grid-column: 1 / -1; color: var(--muted); font-size: 13px; margin-top: -2px }
-.lint { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px }
-.lint div { background: var(--chip); border-radius: 10px; padding: 8px 10px } .lint b { display: block; font: 600 18px var(--mono) } .lint span { font-size: 12px; color: var(--muted) }
-.actHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px }
-.actScore { font: 34px/1 var(--display) } .actScore small { font: 15px var(--display); color: var(--muted) }
-.gw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px }
-.gw ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
-.gw .g h4 { color: var(--ok) } .gw .w h4 { color: var(--warn) } h4 { margin: 0 0 3px; font: 600 12px var(--body) }
-.chk { font-size: 13px; color: var(--muted); background: var(--chip); border-radius: 9px; padding: 7px 10px }
-.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px }
-.ln { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 7px 9px; border-radius: 9px; border: 1px solid transparent }
-.ln:hover { border-color: var(--line) } .ln.has { background: var(--warn-bg) }
-.ln .id { font: 500 12px var(--mono); color: var(--accent); padding-top: 2px } .ln .tx { font-size: 15.5px; line-height: 1.5 }
-.ln .tx .q { color: var(--accent) }
-.ko, .en, .speaker { display: block }
-.ko { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere }
-.speaker { color: var(--muted); font-size: 12px; margin-bottom: 2px }
-.ko + .en { font-size: 14px; margin-top: 4px; color: var(--muted) }
-.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
-.jump a { color: var(--ink); text-decoration: none }
-.jump .pill:hover { text-decoration: underline }
-.card { scroll-margin-top: 16px }
-.own { display: inline-block; font: 600 10.5px var(--body); padding: 0 6px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); margin-left: 6px; vertical-align: 2px }
-.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 9px; padding: 7px 12px; font: 600 13px var(--body); cursor: pointer }
-.btn:hover { border-color: var(--accent) } .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
-.btn.v-ok.on { background: var(--ok); border-color: var(--ok); color: var(--panel) } .btn.v-fix.on { background: var(--warn); border-color: var(--warn); color: var(--panel) }
-.btn.sm { padding: 3px 9px; font-size: 12px; border-radius: 8px }
-.decide { display: flex; flex-wrap: wrap; gap: 7px; align-items: center }
-.composer { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; grid-column: 1 / -1 }
-.cats { display: flex; flex-wrap: wrap; gap: 6px }
-.catBtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: 600 12px var(--body); cursor: pointer }
-.catBtn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
-textarea { width: 100%; min-height: 60px; resize: vertical; font: 15px/1.5 var(--body); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink) }
-.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
-.note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line) }
-.note.done { opacity: .55 } .note.done .txt { text-decoration: line-through }
-.note .tt { font: 500 12px var(--mono); color: var(--accent); background: var(--chip); border-radius: 7px; padding: 3px 7px }
-.note .cat { display: inline-block; font: 600 11px var(--body); padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); margin-bottom: 2px }
-.note .txt { white-space: pre-wrap; word-break: break-word; font-size: 14px } .note .acts { display: flex; gap: 5px }
-.titles { display: grid; gap: 6px } .titles .btn { text-align: left; font-size: 15px }
-.empty { color: var(--muted); font-size: 14px }
-.edits details { border-top: 1px solid var(--line); padding-block: 9px }
-.edits .gw > div { padding: 12px 14px; background: var(--bg); border-radius: 8px; overflow-wrap: anywhere }
-.edits .gw p { margin: 7px 0 0; font-size: 14px; line-height: 1.65 }
-.edits .gw p + p { border-top: 1px solid var(--line); padding-top: 8px }
-.edits summary { line-height: 1.6; word-break: keep-all }
-details summary { cursor: pointer; font-weight: 600; font-size: 14px } details ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--panel); padding: 9px 15px; border-radius: 999px; font: 600 13px var(--body); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 40 }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
-.btn:focus-visible, .catBtn:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-@media (max-width: 760px) {
-  h1 { font-size: 22px } .sub { font-size: 13px } .grid2, .gw { grid-template-columns: minmax(0, 1fr) }
-  .ln { grid-template-columns: 36px minmax(0, 1fr) } .ln .lnAct { grid-column: 1 / -1; justify-self: end }
-  .btn { min-height: 40px } .btn.sm { min-height: 34px } .note { grid-template-columns: auto minmax(0, 1fr) } .note .acts { grid-column: 1 / -1; justify-content: flex-end }
-  textarea { font-size: 16px }
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: anywhere;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
+a { color: var(--accent); text-underline-offset: 3px }
+h1 { font: 30px/1.2 var(--display); margin: 6px 0 2px; text-wrap: balance }
+h2 { font: 22px/1.3 var(--display); margin: 0 }
+p { margin: 0 }
+.sub { color: var(--muted); font-size: 14px }
+.ask { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px }
+.ask ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px }
+.bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); padding: 8px 0 }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel) }
+.seg button { border: 0; background: none; color: var(--ink); font: 500 14px var(--body); min-height: 40px; padding: 0 14px; cursor: pointer }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--panel) }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 10px; min-height: 40px; padding: 0 14px; font: 500 14px var(--body); cursor: pointer }
+.btn:hover { border-color: var(--accent) }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.btn[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.btn.fix[aria-pressed=true] { background: var(--warn); border-color: var(--warn); color: var(--panel) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.act { display: grid; gap: 8px; scroll-margin-top: 60px }
+.act > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+.lines { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 10px 12px 18px }
+.ln + .ln { border-top: 1px solid var(--line) }
+.who { font-size: 13px; color: var(--muted) }
+.who b { font-weight: 600; color: var(--accent) }
+.ko { font-size: 17px }
+.en { color: var(--muted); font-size: 15px }
+[data-lang=ko] .en, [data-lang=en] .ko { display: none }
+[data-lang=en] .en { color: var(--ink); font-size: 17px }
+.add { align-self: center; border: 0; background: none; color: var(--accent); font: 500 14px var(--body); min-width: 52px; min-height: 44px; border-radius: 10px; cursor: pointer }
+.add:hover { background: var(--chip) }
+.under { grid-column: 1 / -1; display: grid; gap: 8px }
+.under:empty { display: none }
+.note { background: var(--note); border-radius: 10px; padding: 8px 12px; font-size: 15px; display: grid; gap: 2px }
+.note.done { background: var(--chip) }
+.note .txt { white-space: pre-wrap }
+.note .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted) }
+.note .foot button { border: 0; background: none; color: var(--muted); font: 500 13px var(--body); min-height: 32px; padding: 0 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.note .fail { color: var(--bad) }
+textarea { width: 100%; min-height: 76px; resize: vertical; font: 16px/1.5 var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink) }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.end { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px }
+.titles { display: grid; gap: 8px }
+.titles .btn { text-align: left; padding: 9px 14px; line-height: 1.45 }
+.titles small { display: block; font-size: 13px; opacity: .85 }
+.more { display: grid; border-top: 1px solid var(--line) }
+.more details { border-bottom: 1px solid var(--line) }
+.more summary { cursor: pointer; padding: 13px 2px; font-weight: 500 }
+.more .in { padding: 0 2px 16px; display: grid; gap: 10px; font-size: 14px }
+.more ul { margin: 0; padding-left: 20px; display: grid; gap: 5px }
+.more h3 { font: 600 14px var(--body); margin: 6px 0 0 }
+.cmp { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line) }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 9px 16px; border-radius: 10px; font: 500 14px var(--body); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100vw - 32px) }
+.toast.show { opacity: 1 }
+@media (max-width: 560px) { h1 { font-size: 26px } .ln { padding-left: 14px } .seg button { padding: 0 11px } .btn, .seg button { min-height: 44px } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none } }
 </style>
 </head>
 <body>
@@ -111,130 +85,138 @@ details summary { cursor: pointer; font-weight: 600; font-size: 14px } details u
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const DATA = {"id": "script-no-plate-d2", "film": "3화 NO PLATE", "draft": "한영 2차 · 개연성과 대화 흐름 · 녹음 전", "writer": "Codex", "checked_by": "1차와 2차 비교 · 세 막 점검", "date": "2026-12-17", "source": "Andy Jiang · The Unluckiest License Plate in History · 11,064,191회 · 좋아요 6.36%", "bilingual": true, "ko_seconds": 126, "lint": {"words": 460, "sec237": 116, "sec225": 123, "spoken_sec": 116, "cast_sec": 130, "fk": 2.4, "avg": 8.4, "short": "36%", "dialogue": "57%", "fail": 0, "warn": 2, "note": "영어 40줄, 분당 225단어로 2분 3초입니다. 2화 배역별 속도로는 2분 10초를 예상합니다. 대화가 23줄로 많은 편이나 단어 수로는 44%입니다. 직접 묻고 답해야 성립하는 농담은 살리고 빨간 후드는 화면에만 둡니다. 제안 배역은 주인공 Dennis, 전화 B Web, 창구 Brad, 팀장 Big Dan Tracy입니다."}, "story_total": 92, "story_rows": [{"name": "첫 장면", "score": 14, "max": 15, "why": "2,500장 중 왜 한 장만 냉장고에 붙였을까. 새 차를 자랑하듯 페라리 딱지를 붙이는 이유를 두 번째 줄에서 듣는다."}, {"name": "잃을 것", "score": 13, "max": 15, "why": "남의 딱지 때문에 번호판을 바꾸지도, 내 혼다를 몰고 나가지도 못한다. 차가 묶인 순간은 중간에야 온다."}, {"name": "중반 사건", "score": 18, "max": 20, "why": "사진을 보냈더니 다음 날 열두 장이 더 왔다. 전산에 무슨 일이 생겼는지 주인공이 직접 전화로 알아낸다."}, {"name": "상대의 저항", "score": 13, "max": 15, "why": "사진을 봐 달라는 부탁에는 신청서를 내민 직원이 납부하겠다는 손님의 차는 확인해 준다."}, {"name": "반전과 결말", "score": 15, "max": 15, "why": "첫 통화와 똑같은 질문을 이번엔 주인공이 한다. 같은 말로 시작한 두 대답의 차이가 2,500건의 담당자를 바꾼다."}, {"name": "개연성", "score": 9, "max": 10, "why": "페라리는 초반 우편물의 차다. 두 차가 한 장소에 모일 이유가 사라졌다. 팀장이 잠금을 바로 해제할 권한이 있는 설정은 허구다."}, {"name": "촬영 가능성", "score": 10, "max": 10, "why": "집과 시청, 목소리 넷, 등장인물 셋이다. 페라리와 픽업은 사진으로만 나온다. 번호판의 금속 면과 빈 자리를 나란히 읽을 수 있다."}], "acts": [{"id": "act1", "name": "1막 · 냉장고에 붙인 딱지", "time": "예상 0:00–0:36", "score": 92, "good": ["어째서 페라리 딱지를 냉장고에 붙였는지부터 묻고 들어간다.", "처음에는 전화 직원이 번호판을 읽어 달라고 한다. 주인공의 대답을 잘못 알아듣는 순간부터 설명이 시작된다."], "weak": ["페라리와 픽업, 실제 혼다가 초반에 차례로 나온다. 첫 두 차는 종이로, 주인공 차는 실물로 구별한다."], "check": "처음 받은 건 픽업트럭 딱지이고 따로 간직한 건 페라리 딱지다. 실제로 세 번째 문구가 새겨져 발급된 순서를 확인했다.", "lines": [{"id": "L01", "text": "Of the twenty-five hundred parking tickets I got, there's one I stuck on my fridge.", "owner": false, "role": "나", "ko": "주차 딱지를 2,500장쯤 받았는데 딱 한 장은 냉장고에 붙여 뒀다."}, {"id": "L02", "text": "Nobody had ever accused me of owning a Ferrari before.", "owner": false, "role": "나", "ko": "살다 살다 내가 페라리 차주라는 소리까지 들어 봤다."}, {"id": "L03", "text": "The very first ticket was for a pickup truck. I drive an old Honda, so I called the city.", "owner": false, "role": "나", "ko": "맨 처음 받은 딱지는 픽업트럭 거였다. 난 낡은 혼다를 타는데 이상해서 시청에 전화했다."}, {"id": "L04", "text": "\"Could you read me the license plate?\"", "owner": false, "role": "전화 직원", "ko": "“번호판에 뭐라고 적혀 있는지 읽어 주시겠어요?”"}, {"id": "L05", "text": "\"NO PLATE.\"", "owner": false, "role": "나·대사", "ko": "“노 플레이트요.”"}, {"id": "L06", "text": "\"You don't have a plate?\"", "owner": false, "role": "전화 직원", "ko": "“번호판이 없으시다고요?”"}, {"id": "L07", "text": "\"I do. I'm reading it to you.\"", "owner": false, "role": "나·대사", "ko": "“아뇨, 지금 보고 읽어 드린 건데요.”"}, {"id": "L08", "text": "See, I'd asked for a custom plate that said SAILING or BOATING. The form had room for a third choice.", "owner": false, "role": "나", "ko": "번호판에 세일링이나 보팅을 새겨 달라고 신청했는데, 신청서엔 세 번째 칸이 더 있었다."}, {"id": "L09", "text": "I wrote NO PLATE, meaning, if the first two are taken, don't send me one.", "owner": false, "role": "나", "ko": "앞의 두 개가 다 안 되면 안 받겠다는 뜻으로 NO PLATE, 그러니까 ‘번호판 없음’이라고 썼다."}, {"id": "L10", "text": "They went with my third choice.", "owner": false, "role": "나", "ko": "그런데 진짜로 세 번째 걸로 만들어서 보내 줬다."}, {"id": "L11", "text": "I held it up to my car for a laugh. Then I went inside for a screwdriver.", "owner": false, "role": "나", "ko": "웃자고 차 뒤에 한번 대 봤다. 그러고는 집에 들어가 드라이버를 가져왔다."}], "words": 123}, {"id": "act2", "name": "2막 · 한 장만 주신다고요?", "time": "예상 0:36–1:30", "score": 91, "good": ["열두 장이 더 온 뒤 다시 건 전화에서 직원이 NO PLATE라고 답한다.", "온라인 교체를 막은 미납 기록 때문에 바퀴가 잠긴다. 시청에 갈 땐 자연스럽게 버스를 탄다."], "weak": ["통화에 해설이 한 줄 들어간다. 같은 통화가 계속된다는 것을 두 번째 전화 목소리와 공간 소리로 유지한다."], "check": "다음 날 받은 열두 장은 새 딱지다. 첫 문의에 쓴 사진을 마지막에도 쓴다. 신청서를 한 장만 준 것이 팀장을 부를 명분이 된다.", "lines": [{"id": "L12", "text": "Monday I mailed the guy a photo of my plate, like he asked.", "owner": false, "role": "나", "ko": "통화하던 직원이 사진을 보내 달라길래 월요일에 내 번호판 사진을 한 장 보냈다."}, {"id": "L13", "text": "Tuesday I got twelve more tickets. So I called him back.", "owner": false, "role": "나", "ko": "화요일에 새 딱지가 열두 장 더 와서 다시 전화를 걸었다."}, {"id": "L14", "text": "\"If the car doesn't have a plate, what do you put down for the number?\"", "owner": false, "role": "나·대사", "ko": "“번호판 없는 차에 딱지 끊을 땐 차 번호를 뭐라고 적어요?”"}, {"id": "L15", "text": "\"We write NO PLATE.\"", "owner": false, "role": "전화 직원", "ko": "“NO PLATE라고 적죠.”"}, {"id": "L16", "text": "And if nobody paid, the computer looked up NO PLATE and sent me the bill.", "owner": false, "role": "나", "ko": "그 차 주인이 벌금을 안 내면 전산에서 NO PLATE를 조회했다. 그러면 고지서가 우리 집으로 왔다."}, {"id": "L17", "text": "\"Have you tried getting a different plate?\"", "owner": false, "role": "전화 직원", "ko": "“번호판을 다른 걸로 바꿔 보셨어요?”"}, {"id": "L18", "text": "I went online to do that. It wouldn't let me until I paid my tickets.", "owner": false, "role": "나", "ko": "바로 신청하려고 인터넷에 들어갔더니 밀린 벌금부터 내라고 했다."}, {"id": "L19", "text": "Six months in, the city put a big yellow lock on the front wheel of my Honda.", "owner": false, "role": "나", "ko": "여섯 달 뒤엔 시청에서 내 혼다 앞바퀴에 커다란 노란색 잠금장치를 채웠다."}, {"id": "L20", "text": "I put the ticket from the fridge in the box with the others and took the bus to city hall.", "owner": false, "role": "나", "ko": "냉장고에서 페라리 딱지를 떼서 나머지 딱지가 든 상자에 넣고 버스를 타고 시청에 갔다."}, {"id": "L21", "text": "\"How many of these do I have to pay to get that lock off?\"", "owner": false, "role": "나·대사", "ko": "“몇 건이나 내야 그거 풀어 주세요?”"}, {"id": "L22", "text": "\"All of them.\"", "owner": false, "role": "직원", "ko": "“다 내셔야죠.”"}, {"id": "L23", "text": "\"Even the one for this pickup? Could you at least check the photo?\"", "owner": false, "role": "나·대사", "ko": "“이 픽업트럭 것도요? 사진 한 장만 좀 봐 주시면 안 돼요?”"}, {"id": "L24", "text": "\"We only take payments at this window. You wanna fight these, you do it one at a time.\"", "owner": false, "role": "직원", "ko": "“여긴 납부 창구예요. 이의 신청은 한 건씩 하셔야 돼요.”"}, {"id": "L25", "text": "He hands me one form. I ask, loud enough for his boss to hear,", "owner": false, "role": "나", "ko": "직원이 신청서를 딱 한 장 줬다. 난 뒤에 있던 팀장도 들을 수 있게 조금 크게 물었다."}, {"id": "L26", "text": "\"Could I get another two thousand four hundred and ninety-nine of these?\"", "owner": false, "role": "나·대사", "ko": "“이거 2,499장만 더 주실래요?”"}], "words": 191}, {"id": "act3", "name": "3막 · 어느 페라리예요?", "time": "예상 1:30–2:10", "score": 94, "good": ["납부만 받겠다는 직원에게 진짜로 한 건을 내겠다고 한다. 직원은 어느 차인지 확인해 주다 스스로 사진을 보여 준다.", "첫 통화의 질문과 직원의 마지막 지시가 각각 다른 사람의 입에서 다시 나온다."], "weak": ["직원이 첫 두 사진의 차이를 파악하고 팀장이 판단하는 시간이 짧다. 빈 자리와 진짜 번호판을 한 화면에서 비교한 뒤 마지막 지시를 듣는다."], "check": "주인공은 사진의 색이나 차 모양을 미리 알지 않는다. 직원이 사진을 보여 준 뒤에야 번호판을 물어본다. 두 차의 기록을 확인하고 시청이 잠금 해제와 남은 건의 확인을 지시한다.", "lines": [{"id": "L27", "text": "His boss comes over. I slide the Ferrari ticket across the counter.", "owner": false, "role": "나", "ko": "팀장이 다가오자 창구 직원한테 페라리 딱지를 슬쩍 내밀었다."}, {"id": "L28", "text": "\"Okay, I'll pay this one. Could you check which Ferrari it was?\"", "owner": false, "role": "나·대사", "ko": "“그럼 이건 낼게요. 어느 페라리였는지 좀 봐 주실래요?”"}, {"id": "L29", "text": "\"You've got more than one Ferrari?\"", "owner": false, "role": "직원", "ko": "“페라리가 여러 대세요?”"}, {"id": "L30", "text": "\"I didn't know I had a pickup till you guys told me.\"", "owner": false, "role": "나·대사", "ko": "“저한테 픽업트럭이 있는 것도 여기서 처음 들었는데요.”"}, {"id": "L31", "text": "\"It's a yellow convertible. Here, you can see it in the photo.\"", "owner": false, "role": "직원", "ko": "“노란색 오픈카네요. 여기 사진 보세요.”"}, {"id": "L32", "text": "\"Could you read me the license plate?\"", "owner": false, "role": "나·대사", "ko": "“번호판에 뭐라고 적혀 있는지 읽어 주시겠어요?”"}, {"id": "L33", "text": "\"There's no plate.\"", "owner": false, "role": "직원", "ko": "“번호판이 없는데요.”"}, {"id": "L34", "text": "\"Does it say NO PLATE, or is the plate missing?\"", "owner": false, "role": "나·대사", "ko": "“‘번호판 없음’이라고 적혀 있어요? 아니면 번호판이 아예 없어요?”"}, {"id": "L35", "text": "\"It's missing.\"", "owner": false, "role": "직원", "ko": "“아예 없어요.”"}, {"id": "L36", "text": "His boss asks to see the pickup. Same empty spot where the plate should be.", "owner": false, "role": "나", "ko": "팀장이 아까 그 픽업트럭도 한번 보자고 했다. 거기도 번호판 자리가 비어 있었다."}, {"id": "L37", "text": "I show them the photo I mailed in six months ago. On my Honda, you can read every letter of NO PLATE.", "owner": false, "role": "나", "ko": "여섯 달 전에 보냈던 사진을 보여 줬다. 내 혼다 번호판엔 NO PLATE라는 일곱 글자가 또렷했다."}, {"id": "L38", "text": "\"Send somebody to take the lock off his car. Check the other photos and cancel the tickets that aren't his.\"", "owner": false, "role": "팀장", "ko": "“사람 보내서 이분 차부터 풀어 드려. 나머지도 사진 보고 이분 차 아닌 건 취소하고.”"}, {"id": "L39", "text": "\"You want me to check all twenty-five hundred?\"", "owner": false, "role": "직원", "ko": "“2,500건을 제가 다요?”"}, {"id": "L40", "text": "\"Yeah. One at a time.\"", "owner": false, "role": "팀장", "ko": "“응. 한 건씩.”"}], "words": 146}], "owner_edited": [], "titles": ["Why I Kept This Parking Ticket 🏎️", "I Got 2,500 Parking Tickets 🚗", "The Ferrari on My Fridge 🧲"], "ko_titles": ["이 주차 딱지만 간직한 이유 🏎️", "주차 딱지가 2,500장이나 날아왔다 🚗", "우리 집 냉장고에 붙은 페라리 🧲"], "facts": ["1979년 캘리포니아에서 한 차주가 맞춤 번호판을 신청했다. 두 희망 문구 뒤 마지막 칸에 NO PLATE라고 적었고 실제로 그 번호판이 왔다.", "약 4주 뒤 첫 주차 위반 독촉장을 받았다. 전화로 차종을 확인하니 다른 차였다.", "번호판이 없는 차량에 적힌 NO PLATE가 실제 번호판으로 조회됐다. 약 2,500장은 여러 지역에서 6~7개월에 걸쳐 받은 독촉장을 차주가 추산한 수다.", "실제로는 차량국이 번호판 변경을 권했으나 차주는 그대로 썼다. 해명 편지로 대부분 해결했고 단속 표기를 NONE으로 바꾼 뒤 통지가 줄었다."], "bridges": ["1979년의 실제 번호판 사건을 가상의 현대 도시로 옮겼다. 실제 대화를 인용한 대사는 없다.", "1막 · 실제 차는 Datsun Z다. 혼다와 픽업, 냉장고에 붙이는 페라리 고지서, 전화에서 벌어진 오해와 드라이버는 창작이다.", "2막 · 주인공이 사진을 부친 날과 그 다음 날의 열두 장, 다시 건 전화, 온라인 신청 거절, 바퀴 잠금과 신청서 2,499장 요청은 각색이다. 약 2,500장을 한 도시의 미처리 건수로 바꿨다.", "3막 · 시청 창구와 팀장, 오픈카 사진, 잠금 해제와 개별 검토 지시는 새로 쓴 결말이다. 이 창구를 실제 미국 행정 절차로 소개하지 않는다."], "sources": [["Andy Jiang 원작", "https://www.youtube.com/shorts/Stoq6f4MWyk"], ["LA Times 차주 인터뷰", "https://www.latimes.com/archives/la-xpm-1986-06-23-vw-20054-story.html"], ["ACM RISKS 동시대 기록", "https://catless.ncl.ac.uk/Risks/3/12"]], "revision": {"title": "1차와 달라진 여섯 장면", "note": "대화가 처음 오가는 시점은 약 29초에서 13초로, 가장 긴 독백은 33초에서 24초로 줄었습니다. 장면을 누르면 전후 대사가 나란히 열립니다. 2화의 영어 발화 속도를 적용한 예상치입니다.", "from": "1차 · 기존 대본", "to": "2차 · 수정 제안", "cuts": [{"time": "약 0:00–0:07", "name": "냉장고에 붙인 딱지", "reason": "페라리가 같은 보관소에 우연히 들어오는 조건을 없앴다. 가장 마음에 든 딱지 한 장이 마지막 행동의 근거가 된다.", "before": "\"So if I pay all these parking tickets, do I get the Ferrari too?\"", "before_ko": "“그럼 이거 다 내면 저 페라리도 가져가도 돼요?”", "lines": ["L01", "L02"], "open": false}, {"time": "약 0:07–0:19", "name": "처음 건 전화", "reason": "어떤 차인지 해설하던 자리에서 짧은 문답으로 넘어간다. 전화 직원이 한 말은 나중에 주인공이 그대로 한다.", "before": "A month later I get a parking ticket in the mail. I've never even been on that street, so I call. \"Sorry, did you say a pickup truck? I drive a Honda Accord.\"", "before_ko": "한 달 뒤, 가 본 적도 없는 길에 주차했다고 고지서가 와서 전화를 걸었다. “잠깐만요, 픽업트럭이라고요? 제 차는 혼다 어코드인데요.”", "lines": ["L03", "L04", "L05", "L06", "L07"], "open": false}, {"time": "약 0:36–0:59", "name": "열두 장이 더 왔다", "reason": "두 번째 전화에서 왜 남의 벌금이 이 사람 앞으로 오는지 묻는다. 직원이 권한 해결책을 바로 시도한다.", "before": "They want that in writing. So Monday, I put one letter in my mailbox. Tuesday, I take twelve out. All new parking tickets. Turns out, when a car had no plates, the cop writing the ticket put NO PLATE where the number goes. If nobody paid, the city's computer looked up NO PLATE and printed my address on the envelope. I tried to change my plate online. It wouldn't let me until I paid my parking tickets.", "before_ko": "그 얘기를 편지로 보내라길래 월요일에 우편함에 한 통을 넣어 뒀다. 화요일엔 거기서 열두 통을 꺼냈다. 전부 새로 온 주차 위반 고지서였다. 알고 보니 번호판 없는 차에 딱지를 끊을 때 단속원이 차량 번호 칸에 ‘번호판 없음’, 그러니까 NO PLATE라고 썼다. 벌금이 안 들어오면 시청 전산에서 NO PLATE를 조회했고, 봉투엔 내 주소가 찍혔다. 인터넷으로 번호판을 바꾸려 했더니 밀린 벌금부터 내라고 했다.", "lines": ["L12", "L13", "L14", "L15", "L16", "L17", "L18"], "open": false}, {"time": "약 0:59–1:30", "name": "창구에서 거절당한 뒤", "reason": "사진을 열 수 없다는 거절을 실제 담당 업무에 관한 말로 바꿨다. 신청서 한 장을 받은 주인공이 팀장도 듣도록 나머지 2,499장을 청한다.", "before": "And now the city's towed my car over the unpaid tickets. So I take the whole box of tickets to the guy at the tow yard. \"You'll have to pay these before I can give you your car back.\" \"Even this one for a pickup? Could you pull up the photo?\" \"I can't see the photos from here. If the plate matches, it's your car.\" \"You can fight them, one at a time.\" He hands me one form, so I ask his boss, \"Could I get another two thousand four hundred and ninety-nine of these?\"", "before_ko": "급기야 시에서 벌금이 밀렸다며 내 차까지 끌고 갔다. 견인 보관소에 가서 창구 직원 앞에 고지서가 든 상자를 통째로 내려놨다. “이거 다 내셔야 차를 빼 드릴 수 있어요.” “픽업트럭 것도요? 사진 한 장만 좀 띄워 주실래요?” “여기선 사진 못 봐요. 번호가 같으면 손님 차죠.” “이의 신청하시면 돼요. 한 건씩.” 직원이 신청서를 딱 한 장 주길래 옆에 있던 팀장한테 물었다. “저기, 이거 2,499장만 더 주실래요?”", "lines": ["L19", "L20", "L21", "L22", "L23", "L24", "L25", "L26"], "open": false}, {"time": "약 1:30–1:50", "name": "납부하겠다는 말에 사진을 연 이유", "reason": "딱지를 확인하는 과정에서 사진을 본다. 주인공은 차를 여러 대 갖고 있냐는 질문에 처음 온 픽업 딱지로 답한다. 초반의 질문을 이번엔 주인공이 한다.", "before": "His boss has him look up my plate to see what they towed. Two cars come up. My Honda and a red Ferrari in space B twelve. I can see the Ferrari from the counter, so I take out my card. \"Sir, you can't take the Ferrari.\" \"You just said if the plate matches, it's mine.\" But where the Ferrari's plate should be, I see two empty screw holes. So I ask his boss, \"Did somebody take my plate off while it was here?\" \"Nobody here touched it! Look, here's the photo from before we towed it. It didn't have a plate.\" \"Oh, so you can see the photos. Let's see that pickup.\"", "before_ko": "팀장이 내 번호로 어떤 차를 끌고 왔는지 조회해 보라고 했다. 두 대가 떴다. 내 혼다랑 B12에 세워 둔 빨간 페라리였다. 마침 창구에서 B12가 보이길래 카드를 꺼냈다. “손님, 저 페라리는 못 가져가세요.” “번호가 같으면 제 차라면서요.” 페라리 뒤를 보니 번호판이 있어야 할 자리에 나사 구멍만 두 개 남아 있었다. 그래서 팀장한테 물었다. “여기 세워 둔 사이에 누가 제 번호판 떼 갔어요?” “저희는 손도 안 댔어요! 여기 끌고 오기 전 사진 보세요. 원래 번호판이 없잖아요.” “어, 여기서 사진 뜨네요? 그럼 아까 그 픽업트럭도 좀 볼까요?”", "lines": ["L27", "L28", "L29", "L30", "L31", "L32", "L33", "L34", "L35"], "open": false}, {"time": "약 1:50–2:10", "name": "주인공이 보낸 사진", "reason": "남의 차 두 대에는 번호판 자체가 없다. 첫 통화 뒤에 찍은 사진에는 NO PLATE라고 새긴 금속판이 보인다. 팀장이 양쪽을 대조한 뒤 조치를 지시한다.", "before": "The truck's got two empty holes, too. My Honda's got a plate that actually says NO PLATE. \"Let him take his car. Go through the photos and clear every ticket that isn't his.\" \"You want me to check all twenty-five hundred?\" \"Yeah. One at a time.\"", "before_ko": "픽업트럭도 구멍만 두 개였다. 내 혼다엔 NO PLATE라고 쓴 번호판이 달려 있었다. “이분 차부터 빼 드려. 나머지도 사진 보고 이분 차 아닌 건 취소하고.” “2,500건을 제가 다요?” “응. 한 건씩.”", "lines": ["L36", "L37", "L38", "L39", "L40"], "open": false}]}};
-const STORAGE_KEY = "hood-" + DATA.id + "-state";
-const THEME_KEY = "hood-review-theme";
-const CATS = ["말투", "개연성", "사실", "길이·속도", "기타"];
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let state = { verdicts: {}, notes: [], title: null };
-let openLine = null, curCat = CATS[0];
-function applyTheme(t) { if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
-try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) {}
-let tt = null;
-function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
-function enc(o) { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ""; b.forEach((x) => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
-function dec(s) { const p = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4); const bin = atob(p); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(u)); }
-function load() {
-  try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (r) state = Object.assign(state, r); } catch (e) {}
-  const h = location.hash.slice(1);
-  if (h.startsWith("s=")) { try { const inc = dec(h.slice(2)); const ids = new Set(state.notes.map((n) => n.id)); let a = 0;
-    (inc.notes || []).forEach((n) => { if (n && n.id && !ids.has(n.id)) { state.notes.push(n); a++; } });
-    Object.assign(state.verdicts, inc.verdicts || {}); if (inc.title != null) state.title = inc.title; save();
-    history.replaceState(null, "", location.pathname); setTimeout(() => toast(a ? `링크에서 메모 ${a}개를 불러왔어요.` : "링크의 검수 상태를 불러왔어요."), 250); } catch (e) {} }
-}
-function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-const allLines = DATA.acts.flatMap((a) => a.lines.map((l) => ({ ...l, act: a.id })));
-const lineById = (id) => allLines.find((l) => l.id === id);
-const color = (p) => p >= 0.85 ? "var(--ok)" : p >= 0.7 ? "var(--warn)" : "var(--bad)";
-function hl(t) { return esc(t).replace(/&quot;(.*?)&quot;/g, '<span class="q">&quot;$1&quot;</span>'); }
+// Notes live in the same Cloudflare D1 store as the film notes: collection "notes" (ep = page id, line, text, done, reply),
+// verdict and title pick in "episodes/<page id>". This browser keeps a copy of anything the server has not confirmed yet.
+const EP = DATA.id, HOME = "https://hoodie-review.pages.dev";
+const API = (location.origin === HOME || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : HOME) + "/api/c/";
+const OLD_KEY = "hood-" + EP + "-state", KEY = "hood-" + EP + "-pending", LANG_KEY = "hood-review-lang";
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const write = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lines = DATA.acts.flatMap((a) => a.lines), byId = Object.fromEntries(lines.map((l) => [l.id, l]));
+const answered = Object.fromEntries((DATA.answered || []).map((x) => [x.line, x]));
+const clock = (s) => Math.floor(s / 60) + "분 " + Math.round(s % 60) + "초";
+let notes = [], pending = read(KEY) || { notes: [], pick: null }, pick = { ...(pending.pick || {}) }, online = null, busy = false, tt;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
 
-function render() {
-  const L = DATA.lint, open = state.notes.filter((n) => !n.done).length;
-  const okN = DATA.acts.filter((a) => state.verdicts[a.id] === "ok").length, fixN = DATA.acts.filter((a) => state.verdicts[a.id] === "fix").length;
-  const dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  let h = `<header><div><h1>${esc(DATA.film)} 대본 검수표</h1>
-    <p class="sub">${esc(DATA.draft)} · 작성 ${esc(DATA.writer)} · ${esc(DATA.checked_by)} · ${esc(DATA.date)}<br>원작 · ${esc(DATA.source)}</p></div>
-    <div class="summary"><a class="pill" href="./">← WebGL 검수표</a><span class="pill ok">통과 <b>${okN}</b>/3</span><span class="pill warn">수정 <b>${fixN}</b></span><span class="pill">열린 메모 <b>${open}</b></span>
-    <button class="themeBtn" id="theme">${dark ? "라이트" : "다크"}</button></div></header>`;
-  if (DATA.bilingual) {
-    const clock = s => Math.floor(s/60) + "분 " + s%60 + "초";
-    const length = DATA.recording
-      ? `영어 영상 ${(DATA.recording.frames / DATA.recording.fps).toFixed(2)}초 · 한국어 예상 낭독 ${clock(DATA.ko_seconds)}`
-      : `예상 낭독 · 한국어 ${clock(DATA.ko_seconds)} · 영어 ${clock(L.cast_sec ?? L.spoken_sec)}`;
-    h += `<nav class="jump" aria-label="대본 바로가기">${DATA.acts.map(a => `<a class="btn" href="#${a.id}">${esc(a.name)}</a>`).join("")}<a class="pill" href="#sources">실화와 각색</a>
-      <span class="sub">${length} · 막별 시각은 영어 기준</span></nav>`;
-  }
-  if (DATA.revision) {
-    const rev = DATA.revision;
-    const prev = document.querySelectorAll("details[data-change]");
-    h += `<section class="card edits"><h2>${esc(rev.title)}</h2><p class="sub">${esc(rev.note)}</p>
-      ${rev.cuts.map((item, i) => {
-        const lines = item.lines.map(lineById);
-        const isOpen = prev[i]?.open ?? item.open;
-        return `<details data-change="${i}" ${isOpen ? "open" : ""}><summary>${esc(item.time)} · ${esc(item.name)}</summary>
-          <p>${esc(item.reason)}</p><div class="gw">
-            <div class="w"><h4>${esc(rev.from || "현재 영상")}</h4>
-              ${item.before_ko ? `<p lang="ko">${esc(item.before_ko)}</p>` : ""}
-              <p lang="en">${esc(item.before)}</p></div>
-            <div class="g"><h4>${esc(rev.to || "수정안")} · ${esc(item.lines.join(" / "))}</h4>
-              ${item.before_ko ? `<p lang="ko">${lines.map(l => esc(l.ko)).join(" ")}</p>` : ""}
-              <p lang="en">${lines.map(l => esc(l.text)).join(" ")}</p></div>
-          </div></details>`;
-      }).join("")}</section>`;
-  }
-  h += `<section class="grid2"><div class="card"><h3>스토리 점수 (100점 채점표)</h3><div class="big">${DATA.story_total}<small> / 100 · 기준 85</small></div>
-    <ul class="rows">${DATA.story_rows.map((r) => `<li><span class="nm">${esc(r.name)}</span><span class="sc">${r.score}/${r.max}</span>
-      <div class="bar"><i style="width:${r.score / r.max * 100}%;background:${color(r.score / r.max)}"></i></div><span class="why">${esc(r.why)}</span></li>`).join("")}</ul></div>
-    <div class="card"><h3>영어 대본 자동 검사</h3><div class="lint">
-      <div><b>${L.words}</b><span>단어</span></div><div><b>~${Math.floor(L.spoken_sec / 60)}:${String(L.spoken_sec % 60).padStart(2, "0")}</b><span>예상 낭독 (237 wpm)</span></div>
-      <div><b>${L.fk}</b><span>FK 난이도 (2.5–4.0)</span></div><div><b>${L.avg}</b><span>문장당 단어</span></div>
-      <div><b>${L.short}</b><span>짧은 문장</span></div><div><b>${L.dialogue}</b><span>대사 줄</span></div>
-      <div><b style="color:var(--ok)">${L.fail}</b><span>FAIL</span></div><div><b style="color:var(${L.warn ? "--warn" : "--ok"})">${L.warn}</b><span>WARN</span></div></div>
-      ${L.note ? `<p class="sub">${esc(L.note)}</p>` : ""}
-      <h3>막별 점수</h3><ul class="rows">${DATA.acts.map((a) => `<li><span class="nm">${esc(a.name.split(" · ")[0])}</span><span class="sc">${a.score}</span><div class="bar"><i style="width:${a.score}%;background:${color(a.score / 100)}"></i></div></li>`).join("")}</ul>
-      <h3>제목 고르기</h3><div class="titles">${DATA.titles.map((t, i) => `<button class="btn ${state.title === i ? "on" : ""}" data-title="${i}">${i + 1}. ${DATA.ko_titles ? esc(DATA.ko_titles[i]) + "<br>" : ""}${esc(t)}${i === 0 ? "  (추천)" : ""}</button>`).join("")}</div></div></section>`;
-  DATA.acts.forEach((a) => {
-    const v = state.verdicts[a.id];
-    h += `<section class="card" id="${a.id}"><div class="actHead"><div><h2>${esc(a.name)}</h2><div class="meta"><span>${esc(a.time)}</span><span><b>${a.words}</b> 단어</span></div></div>
-      <div class="actScore">${a.score}<small> / 100</small></div></div>
-      <div class="gw"><div class="g"><h4>좋은 점</h4><ul>${a.good.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div class="w"><h4>약점</h4><ul>${a.weak.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
-      <div class="chk">3막 검사 · ${esc(a.check)}</div>
-      <ol class="lines">${a.lines.map((l) => {
-        const ns = state.notes.filter((n) => n.line === l.id && !n.done).length;
-        const when = l.at ? ` · ${esc(l.at)} · ${l.retake ? "영어 재녹음" : "영어 원음 유지"}` : "";
-        const ko = l.ko ? `<span class="speaker">${esc(l.role)}${when}</span><span class="ko">${esc(l.ko)}</span>` : "";
-        let row = `<li class="ln ${ns ? "has" : ""}"><span class="id">${l.id}</span><span class="tx">${ko}<span class="en" lang="en">${hl(l.text)}${l.owner ? '<span class="own">대표 수정</span>' : ""}</span></span>
-          <span class="lnAct"><button class="btn sm" data-note="${l.id}">${ns ? "메모 " + ns : "메모"}</button></span>`;
-        if (openLine === l.id) row += `<div class="composer"><div class="cats">${CATS.map((c) => `<button class="catBtn ${c === curCat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("")}</div>
-          <textarea id="ntext" placeholder="${l.id}에 대한 메모 (예: 이 줄 더 자연스럽게)"></textarea><div class="decide"><button class="btn on" id="nsave">저장</button><button class="btn" id="ncancel">닫기</button></div></div>`;
-        return row + `</li>`; }).join("")}</ol>
-      <div class="decide"><button class="btn v-ok ${v === "ok" ? "on" : ""}" data-v="${a.id}:ok">이 막 통과</button><button class="btn v-fix ${v === "fix" ? "on" : ""}" data-v="${a.id}:fix">수정 필요</button></div></section>`;
-  });
-  const notes = state.notes.slice().sort((x, y) => x.line.localeCompare(y.line));
-  h += `<section class="card"><h3>메모 <span class="decide"><button class="btn sm on" id="copyMd">채팅용 복사 (${open}개)</button><button class="btn sm" id="copyLink">공유 링크</button></span></h3>
-    ${notes.length ? `<ul class="notes">${notes.map((n) => `<li class="note ${n.done ? "done" : ""}"><span class="tt">${n.line}</span><div><span class="cat">${esc(n.cat)}</span><div class="txt">${esc(n.text)}</div></div>
-      <span class="acts"><button class="btn sm" data-done="${n.id}">${n.done ? "되돌리기" : "완료"}</button><button class="btn sm" data-del="${n.id}">삭제</button></span></li>`).join("")}</ul>` : `<p class="empty">줄 옆의 [메모]를 눌러 남겨 주세요. 브라우저에 자동 저장되고, 끝나면 [채팅용 복사]로 한 번에 보내시면 됩니다.</p>`}</section>`;
-  h += `<section class="card" id="sources"><details><summary>보도로 확인한 사실</summary><ul>${DATA.facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
-    <details><summary>각색과 창작 · 장면, 대사, 결말</summary><ul>${DATA.bridges.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
-    <div class="jump">${(DATA.sources || []).filter(([, url]) => url.startsWith("https://")).map(([name,url]) => `<a class="pill" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join("")}</div></section>`;
-  $("#app").innerHTML = h;
-  bind();
+async function api(path, method = "GET", body) {
+  const r = await fetch(API + path, { method, cache: "no-store", headers: body ? { "content-type": "application/json" } : {}, body: body && JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
 }
-function bind() {
-  $("#theme").onclick = () => { const d = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-    const n = d ? "light" : "dark"; applyTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) {} render(); };
-  document.querySelectorAll("[data-title]").forEach((b) => b.onclick = () => { const i = +b.dataset.title; state.title = state.title === i ? null : i; save(); render(); });
-  document.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { const [a, v] = b.dataset.v.split(":"); state.verdicts[a] = state.verdicts[a] === v ? undefined : v; save(); render(); });
-  document.querySelectorAll("[data-note]").forEach((b) => b.onclick = () => { openLine = openLine === b.dataset.note ? null : b.dataset.note; render(); setTimeout(() => $("#ntext")?.focus(), 30); });
-  document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => { curCat = b.dataset.cat; const t = $("#ntext").value; render(); $("#ntext").value = t; $("#ntext").focus(); });
-  const ns = $("#nsave"); if (ns) ns.onclick = () => { const t = $("#ntext").value.trim(); if (!t) { toast("메모 내용을 적어 주세요."); return; }
-    state.notes.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), line: openLine, cat: curCat, text: t, done: false }); openLine = null; save(); render(); toast("메모를 저장했어요."); };
-  const nc = $("#ncancel"); if (nc) nc.onclick = () => { openLine = null; render(); };
-  document.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => { const n = state.notes.find((x) => x.id === b.dataset.done); n.done = !n.done; save(); render(); });
-  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { state.notes = state.notes.filter((x) => x.id !== b.dataset.del); save(); render(); });
-  $("#copyMd").onclick = () => copy(md(), "채팅용 메모를 복사했어요! 그대로 붙여넣으세요.");
-  $("#copyLink").onclick = () => copy(`${location.origin}${location.pathname}#s=${enc(state)}`, "공유 링크를 복사했어요.");
+const same = (a, b) => a.line === b.line && a.text === b.text;
+const keep = () => write(KEY, pending.notes.length || pending.pick ? pending : null);
+// Notes written before 2026-12-22 were only in this browser: queue them once, then drop the old copy.
+(() => {
+  const old = read(OLD_KEY); if (!old) return;
+  (old.notes || []).forEach((n) => pending.notes.push({ key: crypto.randomUUID(), line: n.line, text: n.text, done: !!n.done, at: new Date().toISOString() }));
+  if (old.title != null) pick = { title: old.title }, pending.pick = pick;
+  keep(); write(OLD_KEY, null);
+})();
+
+async function sync() {
+  if (busy) return; busy = true;
+  try {
+    let rows = (await api("notes")).filter((r) => r.data.ep === EP).map((r) => ({ key: r.id, ...r.data }));
+    for (const n of [...pending.notes]) {
+      if (!rows.some((r) => same(r, n))) {
+        const l = byId[n.line] || {};
+        const d = { ep: EP, ver: DATA.draft, line: n.line, en: l.text || "", ko: l.ko || "", text: n.text, done: n.done, at: n.at };
+        await api("notes/" + n.key, "PUT", d); rows.push({ key: n.key, ...d });
+      }
+      pending.notes = pending.notes.filter((x) => x !== n); keep();
+    }
+    if (pending.pick) { const p = pending.pick; await api("episodes/" + EP, "PUT", p); if (pending.pick === p) pending.pick = null; keep(); }
+    else { const p = (await api("episodes")).find((r) => r.id === EP)?.data || {}; if (!pending.pick) pick = p; }
+    notes = rows; online = true;
+  } catch (e) { online = false; }
+  busy = false; paint();
+}
+
+function build() {
+  const L = DATA.lint || {}, en = DATA.recording ? DATA.recording.frames / DATA.recording.fps : (L.cast_sec ?? L.spoken_sec);
+  const ask = DATA.ask || [];
+  $("#app").innerHTML = `
+  <header><a href="./">← 검수표</a><h1>${esc(DATA.film)}</h1>
+    <p class="sub">${esc(DATA.draft)}${en ? ` · 영어 ${clock(en)}` : ""}${DATA.ko_seconds ? ` · 한국어 ${clock(DATA.ko_seconds)}` : ""}</p></header>
+  ${ask.length ? `<section class="ask"><strong>이번에 봐 주세요</strong><ul>${ask.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+  <div class="bar"><div class="seg" role="group" aria-label="보이는 언어">${[["both", "한·영"], ["ko", "한국어"], ["en", "영어"]].map(([v, t]) => `<button data-l="${v}">${t}</button>`).join("")}</div>
+    <button class="btn" id="count"></button></div>
+  ${DATA.acts.map((a) => `<section class="act" id="${esc(a.id)}"><header><h2>${esc(a.name)}</h2><span class="sub">${esc(a.time)}</span></header>
+    <ol class="lines">${a.lines.map((l) => { const x = answered[l.id];
+      return `<li class="ln" data-line="${l.id}"><div><div class="who">${l.id}${l.role ? " · " + esc(l.role) : ""}${l.at ? " · " + esc(l.at) : ""}${x ? " · <b>메모 반영</b>" : ""}</div>
+        ${l.ko ? `<div class="ko">${esc(l.ko)}</div>` : ""}<div class="${l.ko ? "en" : ""}" lang="en">${esc(l.text)}</div></div>
+        <button class="add" aria-label="${l.id}에 메모 남기기">메모</button><div class="under"><div class="ns under"></div></div></li>`; }).join("")}</ol></section>`).join("")}
+  <section class="end" id="end"><h2>다 보셨으면</h2>
+    <div class="titles" role="group" aria-label="제목 고르기"><span class="sub">제목을 골라 주세요.</span>${DATA.titles.map((t, i) => `<button class="btn" data-title="${i}">${esc(DATA.ko_titles?.[i] || t)}${i === 0 ? " · 추천" : ""}${DATA.ko_titles ? `<small>${esc(t)}</small>` : ""}</button>`).join("")}</div>
+    <div class="row" role="group" aria-label="대본 결정"><button class="btn" data-v="ok">이 대본으로 통과</button><button class="btn fix" data-v="fix">수정 필요</button></div>
+    <p class="sub" id="saved"></p></section>
+  <section class="more">${more()}</section>`;
+  const lang = read(LANG_KEY) || "both"; setLang(["both", "ko", "en"].includes(lang) ? lang : "both");
+  $$(".seg button").forEach((b) => b.onclick = () => setLang(b.dataset.l));
+  $$(".add").forEach((b) => b.onclick = () => compose(b.closest(".ln")));
+  $$("[data-title]").forEach((b) => b.onclick = () => { const i = +b.dataset.title; choose({ title: pick.title === i ? null : i }); });
+  $$("[data-v]").forEach((b) => b.onclick = () => choose({ verdict: pick.verdict === b.dataset.v ? "" : b.dataset.v }));
+  $("#count").onclick = () => { const f = $$(".ln").find((x) => $(".note:not(.done)", x)); (f || $("#end")).scrollIntoView({ block: "center" }); };
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(md()); toast("복사했어요. 채팅에 붙여넣으세요."); } catch (e) { toast("복사하지 못했어요."); } };
+}
+function more() {
+  const L = DATA.lint || {}, li = (xs) => `<ul>${(xs || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`, rev = DATA.revision, out = [];
+  if (rev) out.push([rev.title || "이전 차수와 비교", `<p>${esc(rev.note)}</p>` + rev.cuts.map((c) => `<div class="cmp"><strong>${esc(c.name)}</strong><p>${esc(c.reason)}</p>
+    <p class="sub">${esc(rev.from || "이전")} · ${esc(c.before_ko || c.before)}</p><p>${esc(rev.to || "이번")} · ${c.lines.map((i) => esc(byId[i]?.ko || byId[i]?.text)).join(" ")}</p></div>`).join("")]);
+  out.push([`점검 결과 · ${DATA.story_total}점 (기준 85점)`, `<ul>${DATA.story_rows.map((r) => `<li><strong>${esc(r.name)} ${r.score}/${r.max}</strong> ${esc(r.why)}</li>`).join("")}</ul>
+    ${DATA.acts.map((a) => `<h3>${esc(a.name)} · ${a.score}점</h3>${li([...(a.weak || []), a.check].filter(Boolean))}`).join("")}
+    <p class="sub">영어 ${L.words}단어 · 난이도 ${L.fk} · 문장당 ${L.avg}단어 · 자동 검사 실패 ${L.fail}건, 경고 ${L.warn}건. ${esc(L.note)}</p>`]);
+  out.push(["실화와 각색", `<h3>보도로 확인한 사실</h3>${li(DATA.facts)}<h3>지어낸 부분</h3>${li(DATA.bridges)}
+    <p>${(DATA.sources || []).filter(([, u]) => u.startsWith("https://")).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p>`]);
+  out.push(["메모를 채팅으로 보내기", `<p>메모는 자동으로 저장되니 보통은 필요 없습니다. 저장이 안 될 때만 쓰세요.</p><div class="row"><button class="btn" id="copy">메모 복사</button></div>`]);
+  return out.map(([t, h]) => `<details><summary>${esc(t)}</summary><div class="in">${h}</div></details>`).join("");
+}
+function setLang(v) { document.body.dataset.lang = v; write(LANG_KEY, v); $$(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === v)); }
+
+function compose(li) {
+  const open = $(".composer"); if (open) { const was = open.closest(".ln"); if ($("textarea", open).value.trim() && was !== li) { toast("쓰던 메모를 먼저 저장하거나 닫아 주세요."); $("textarea", open).focus(); return; } open.remove(); if (was === li) return; }
+  const box = document.createElement("form"); box.className = "composer under";
+  box.innerHTML = `<textarea aria-label="${li.dataset.line} 메모" placeholder="고칠 점을 적거나, 원하는 문장을 그대로 써 주세요"></textarea><div class="row"><button class="btn main">저장</button><button type="button" class="btn">닫기</button></div>`;
+  $(".under", li).append(box); $("textarea", box).focus();
+  $("button[type=button]", box).onclick = () => box.remove();
+  box.onsubmit = (ev) => { ev.preventDefault(); const text = $("textarea", box).value.trim(); if (!text) return;
+    pending.notes.push({ key: crypto.randomUUID(), line: li.dataset.line, text, done: false, at: new Date().toISOString() }); keep(); box.remove(); paint(); sync().then(() => toast(online ? "메모를 저장했어요." : "인터넷 연결이 안 돼 이 브라우저에 보관했어요.")); };
+}
+function choose(patch) { pick = { ...pick, ...patch }; pending.pick = pick; keep(); paint(); sync(); }
+
+// Only the notes, counter and buttons are redrawn, so a half-typed note is never lost.
+function paint() {
+  const all = [...notes, ...pending.notes.filter((n) => !notes.some((r) => same(r, n))).map((n) => ({ ...n, wait: true }))].sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  $$(".ln").forEach((li) => {
+    const x = answered[li.dataset.line], mine = all.filter((n) => n.line === li.dataset.line);
+    $(".ns", li).innerHTML = (x ? `<div class="note done"><div class="txt">${esc(x.note)}</div><div class="foot"><span>${esc(x.reply)}</span></div></div>` : "") + mine.map((n) =>
+      `<div class="note ${n.done ? "done" : ""}"><div class="txt">${esc(n.text)}</div><div class="foot"><span class="${n.wait ? "fail" : ""}">${n.wait ? "아직 서버에 저장되지 않음" : n.done ? "반영됨" + (n.reply ? " · " + esc(n.reply) : "") : "저장됨"}</span>${n.done ? "" : `<button data-del="${n.key}">삭제</button>`}</div></div>`).join("");
+  });
+  $$("[data-del]").forEach((b) => b.onclick = async () => {
+    if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "정말 삭제"; return; }
+    const k = b.dataset.del, waiting = pending.notes.some((n) => n.key === k);
+    if (waiting) { pending.notes = pending.notes.filter((n) => n.key !== k); keep(); }
+    else try { await api("notes/" + k, "DELETE"); notes = notes.filter((n) => n.key !== k); } catch (e) { toast("삭제하지 못했어요."); }
+    paint();
+  });
+  const open = all.filter((n) => !n.done).length;
+  $("#count").textContent = open ? `메모 ${open}개` : "제목·결정으로";
+  $$("[data-title]").forEach((b) => b.setAttribute("aria-pressed", pick.title === +b.dataset.title));
+  $$("[data-v]").forEach((b) => b.setAttribute("aria-pressed", pick.verdict === b.dataset.v));
+  $("#saved").textContent = online === null ? "저장소에 연결하고 있어요." : online ? "메모와 선택은 자동으로 저장됩니다. 다 보시면 채팅에 “봤어”라고만 해 주세요."
+    : "지금 저장소에 연결되지 않아 이 브라우저에만 보관하고 있어요. 연결되면 자동으로 올립니다.";
 }
 function md() {
-  const out = [`[${DATA.film} 대본 검수 · ${DATA.draft}]`];
-  DATA.acts.forEach((a) => { const v = state.verdicts[a.id]; out.push(`- ${a.name}: ${v === "ok" ? "통과" : v === "fix" ? "수정 필요" : "미정"}`); });
-  if (state.title != null) out.push(`- 제목 ${state.title + 1}번 ${DATA.ko_titles ? DATA.ko_titles[state.title] + " / " : ""}${DATA.titles[state.title]}`);
-  const open = state.notes.filter((n) => !n.done);
-  if (open.length) { out.push("", "메모"); open.sort((x, y) => x.line.localeCompare(y.line)).forEach((n) => { const l = lineById(n.line); out.push(`- ${n.line} [${n.cat}] ${l?.ko ? l.ko + " / " : ""}"${l ? l.text : ""}" → ${n.text}`); }); }
+  const out = [`[${DATA.film} 대본 검수 · ${DATA.draft}]`, `- 결정: ${pick.verdict === "ok" ? "통과" : pick.verdict === "fix" ? "수정 필요" : "미정"}`];
+  if (pick.title != null) out.push(`- 제목 ${pick.title + 1}번 ${DATA.ko_titles ? DATA.ko_titles[pick.title] + " / " : ""}${DATA.titles[pick.title]}`);
+  [...notes, ...pending.notes].filter((n) => !n.done).sort((a, b) => a.line.localeCompare(b.line)).forEach((n) => { const l = byId[n.line] || {}; out.push(`- ${n.line} ${l.ko ? l.ko + " / " : ""}${l.text || ""} → ${n.text}`); });
   return out.join("\n");
 }
-async function copy(s, m) { try { await navigator.clipboard.writeText(s); toast(m); } catch (e) { const t = document.createElement("textarea"); t.value = s; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); toast(m); } }
-load(); render();
+build(); paint(); sync();
+setInterval(() => { if (!document.hidden && !$(".note [data-armed]")) sync(); }, 20000);
+window.addEventListener("online", sync);
 </script>
 </body>
 </html>

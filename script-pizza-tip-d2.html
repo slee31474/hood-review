@@ -6,104 +6,78 @@
 <meta name="robots" content="noindex, nofollow">
 <title>4화 · 내 팁을 훔친 도둑 대본 검수표 · 한영 2차 · 녹음 전</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
+/* Owner 2026-12-22: "지금 너무 어지러워 ... 내가 진짜 봐야할 부분만 보이게".
+   Order: what to look at > the script > title and decision. Scores, checks and sources stay folded at the end. */
 :root {
   --bg: #EEF2F1; --panel: #FFFFFF; --ink: #1B2624; --muted: #5E6E6A; --line: #D3DDDA;
-  --accent: #2C8C80; --accent-ink: #FFFFFF; --ok: #2F7D45; --warn: #B07A10; --bad: #B9402F;
-  --ok-bg: #E2F1E6; --warn-bg: #F7EDD6; --bad-bg: #F6E1DD; --chip: #E3EAE8;
+  --accent: #22776D; --accent-ink: #FFFFFF; --ok: #2F7D45; --warn: #94650A; --bad: #B9402F; --note: #F7EDD6; --chip: #E3EAE8;
   --display: "Do Hyeon", "IBM Plex Sans KR", system-ui, sans-serif;
   --body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #93A5A0; --line: #2B3835;
-  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E;
-  --ok-bg: #1D3326; --warn-bg: #3A2F17; --bad-bg: #3D211D; --chip: #24302D; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #93A5A0; --line: #2B3835;
-  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E;
-  --ok-bg: #1D3326; --warn-bg: #3A2F17; --bad-bg: #3D211D; --chip: #24302D; color-scheme: dark }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121817; --panel: #1A2321; --ink: #E6EEEC; --muted: #9DAFAA; --line: #2B3835;
+  --accent: #4FB3A6; --accent-ink: #0D1514; --ok: #6CC287; --warn: #E0AE4A; --bad: #EE7F6E; --note: #3A2F17; --chip: #24302D; color-scheme: dark } }
 * { box-sizing: border-box }
-body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); margin: 0;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px }
-.wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 16px }
-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px }
-h1 { font: 32px/1.1 var(--display); margin: 0; text-wrap: balance }
-.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px }
-.summary { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
-.pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); white-space: nowrap; text-decoration: none; color: var(--ink) }
-.pill b { font-variant-numeric: tabular-nums }
-.pill.ok { background: var(--ok-bg); color: var(--ok) } .pill.warn { background: var(--warn-bg); color: var(--warn) }
-a.pill:hover { outline: 1px solid var(--accent) }
-.themeBtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--body); cursor: pointer }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; display: grid; gap: 11px; min-width: 0 }
-h2 { font: 23px/1.25 var(--display); margin: 0 }
-h3 { font: 600 13px var(--body); letter-spacing: .04em; color: var(--muted); margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 13px }
-.meta b { color: var(--ink); font-weight: 600 }
-.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
-.big { font: 54px/1 var(--display) } .big small { font: 20px var(--display); color: var(--muted) }
-.bar { height: 8px; border-radius: 99px; background: var(--chip); overflow: hidden } .bar i { display: block; height: 100% }
-.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px }
-.rows li { display: grid; grid-template-columns: 84px 46px minmax(0, 1fr); gap: 4px 10px; align-items: center; font-size: 14px }
-.rows .nm { font-weight: 600 } .rows .sc { font: 500 13px var(--mono); text-align: right }
-.rows .why { grid-column: 1 / -1; color: var(--muted); font-size: 13px; margin-top: -2px }
-.lint { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px }
-.lint div { background: var(--chip); border-radius: 10px; padding: 8px 10px } .lint b { display: block; font: 600 18px var(--mono) } .lint span { font-size: 12px; color: var(--muted) }
-.actHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px }
-.actScore { font: 34px/1 var(--display) } .actScore small { font: 15px var(--display); color: var(--muted) }
-.gw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px }
-.gw ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
-.gw .g h4 { color: var(--ok) } .gw .w h4 { color: var(--warn) } h4 { margin: 0 0 3px; font: 600 12px var(--body) }
-.chk { font-size: 13px; color: var(--muted); background: var(--chip); border-radius: 9px; padding: 7px 10px }
-.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px }
-.ln { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 7px 9px; border-radius: 9px; border: 1px solid transparent }
-.ln:hover { border-color: var(--line) } .ln.has { background: var(--warn-bg) }
-.ln .id { font: 500 12px var(--mono); color: var(--accent); padding-top: 2px } .ln .tx { font-size: 15.5px; line-height: 1.5 }
-.ln .tx .q { color: var(--accent) }
-.ko, .en, .speaker { display: block }
-.ko { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere }
-.speaker { color: var(--muted); font-size: 12px; margin-bottom: 2px }
-.ko + .en { font-size: 14px; margin-top: 4px; color: var(--muted) }
-.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
-.jump a { color: var(--ink); text-decoration: none }
-.jump .pill:hover { text-decoration: underline }
-.card { scroll-margin-top: 16px }
-.own { display: inline-block; font: 600 10.5px var(--body); padding: 0 6px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); margin-left: 6px; vertical-align: 2px }
-.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 9px; padding: 7px 12px; font: 600 13px var(--body); cursor: pointer }
-.btn:hover { border-color: var(--accent) } .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
-.btn.v-ok.on { background: var(--ok); border-color: var(--ok); color: var(--panel) } .btn.v-fix.on { background: var(--warn); border-color: var(--warn); color: var(--panel) }
-.btn.sm { padding: 3px 9px; font-size: 12px; border-radius: 8px }
-.decide { display: flex; flex-wrap: wrap; gap: 7px; align-items: center }
-.composer { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; grid-column: 1 / -1 }
-.cats { display: flex; flex-wrap: wrap; gap: 6px }
-.catBtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: 600 12px var(--body); cursor: pointer }
-.catBtn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
-textarea { width: 100%; min-height: 60px; resize: vertical; font: 15px/1.5 var(--body); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink) }
-.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
-.note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line) }
-.note.done { opacity: .55 } .note.done .txt { text-decoration: line-through }
-.note .tt { font: 500 12px var(--mono); color: var(--accent); background: var(--chip); border-radius: 7px; padding: 3px 7px }
-.note .cat { display: inline-block; font: 600 11px var(--body); padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); margin-bottom: 2px }
-.note .txt { white-space: pre-wrap; word-break: break-word; font-size: 14px } .note .acts { display: flex; gap: 5px }
-.titles { display: grid; gap: 6px } .titles .btn { text-align: left; font-size: 15px }
-.empty { color: var(--muted); font-size: 14px }
-.edits details { border-top: 1px solid var(--line); padding-block: 9px }
-.edits .gw > div { padding: 12px 14px; background: var(--bg); border-radius: 8px; overflow-wrap: anywhere }
-.edits .gw p { margin: 7px 0 0; font-size: 14px; line-height: 1.65 }
-.edits .gw p + p { border-top: 1px solid var(--line); padding-top: 8px }
-.edits summary { line-height: 1.6; word-break: keep-all }
-details summary { cursor: pointer; font-weight: 600; font-size: 14px } details ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--panel); padding: 9px 15px; border-radius: 999px; font: 600 13px var(--body); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 40 }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
-.btn:focus-visible, .catBtn:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-@media (max-width: 760px) {
-  h1 { font-size: 22px } .sub { font-size: 13px } .grid2, .gw { grid-template-columns: minmax(0, 1fr) }
-  .ln { grid-template-columns: 36px minmax(0, 1fr) } .ln .lnAct { grid-column: 1 / -1; justify-self: end }
-  .btn { min-height: 40px } .btn.sm { min-height: 34px } .note { grid-template-columns: auto minmax(0, 1fr) } .note .acts { grid-column: 1 / -1; justify-content: flex-end }
-  textarea { font-size: 16px }
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: anywhere;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
+a { color: var(--accent); text-underline-offset: 3px }
+h1 { font: 30px/1.2 var(--display); margin: 6px 0 2px; text-wrap: balance }
+h2 { font: 22px/1.3 var(--display); margin: 0 }
+p { margin: 0 }
+.sub { color: var(--muted); font-size: 14px }
+.ask { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px }
+.ask ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px }
+.bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); padding: 8px 0 }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel) }
+.seg button { border: 0; background: none; color: var(--ink); font: 500 14px var(--body); min-height: 40px; padding: 0 14px; cursor: pointer }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--panel) }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 10px; min-height: 40px; padding: 0 14px; font: 500 14px var(--body); cursor: pointer }
+.btn:hover { border-color: var(--accent) }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.btn[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.btn.fix[aria-pressed=true] { background: var(--warn); border-color: var(--warn); color: var(--panel) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.act { display: grid; gap: 8px; scroll-margin-top: 60px }
+.act > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+.lines { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 10px 12px 18px }
+.ln + .ln { border-top: 1px solid var(--line) }
+.who { font-size: 13px; color: var(--muted) }
+.who b { font-weight: 600; color: var(--accent) }
+.ko { font-size: 17px }
+.en { color: var(--muted); font-size: 15px }
+[data-lang=ko] .en, [data-lang=en] .ko { display: none }
+[data-lang=en] .en { color: var(--ink); font-size: 17px }
+.add { align-self: center; border: 0; background: none; color: var(--accent); font: 500 14px var(--body); min-width: 52px; min-height: 44px; border-radius: 10px; cursor: pointer }
+.add:hover { background: var(--chip) }
+.under { grid-column: 1 / -1; display: grid; gap: 8px }
+.under:empty { display: none }
+.note { background: var(--note); border-radius: 10px; padding: 8px 12px; font-size: 15px; display: grid; gap: 2px }
+.note.done { background: var(--chip) }
+.note .txt { white-space: pre-wrap }
+.note .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted) }
+.note .foot button { border: 0; background: none; color: var(--muted); font: 500 13px var(--body); min-height: 32px; padding: 0 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.note .fail { color: var(--bad) }
+textarea { width: 100%; min-height: 76px; resize: vertical; font: 16px/1.5 var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink) }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.end { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px }
+.titles { display: grid; gap: 8px }
+.titles .btn { text-align: left; padding: 9px 14px; line-height: 1.45 }
+.titles small { display: block; font-size: 13px; opacity: .85 }
+.more { display: grid; border-top: 1px solid var(--line) }
+.more details { border-bottom: 1px solid var(--line) }
+.more summary { cursor: pointer; padding: 13px 2px; font-weight: 500 }
+.more .in { padding: 0 2px 16px; display: grid; gap: 10px; font-size: 14px }
+.more ul { margin: 0; padding-left: 20px; display: grid; gap: 5px }
+.more h3 { font: 600 14px var(--body); margin: 6px 0 0 }
+.cmp { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line) }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 9px 16px; border-radius: 10px; font: 500 14px var(--body); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100vw - 32px) }
+.toast.show { opacity: 1 }
+@media (max-width: 560px) { h1 { font-size: 26px } .ln { padding-left: 14px } .seg button { padding: 0 11px } .btn, .seg button { min-height: 44px } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none } }
 </style>
 </head>
 <body>
@@ -111,130 +85,138 @@ details summary { cursor: pointer; font-weight: 600; font-size: 14px } details u
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const DATA = {"id": "script-pizza-tip-d2", "film": "4화 · 내 팁을 훔친 도둑", "draft": "한영 2차 · 녹음 전", "writer": "Claude", "checked_by": "개연성과 첫 장면을 다시 보고 세 막을 따로 점검함", "date": "2026-12-22", "source": "Andy Jiang · Insulting This Pizza Guy Backfired On Them SO Hard · 5,010,745회 · 좋아요 8.39%", "bilingual": true, "ko_seconds": 142, "lint": {"words": 502, "sec237": 127, "sec225": 134, "spoken_sec": 127, "cast_sec": 137, "fk": 2.4, "avg": 7.5, "short": "43%", "dialogue": "62%", "fail": 0, "warn": 2, "note": "55줄 중 34줄이 대사이고 단어로는 41%다. 경고 두 건은 대사 비율과 짧은 문장이 이어지는 세 곳인데, 모두 묻고 답하는 대목이라 그대로 뒀다. 3화 배역별 속도를 대입하면 약 2분 17초다. 아직 녹음하지 않았다."}, "story_total": 86, "story_rows": [{"name": "첫 장면", "max": 15, "score": 14, "why": "팁을 준 사람이 그 팁을 훔쳤다고 몰아간다. 카메라를 자랑하는 본인도 그 카메라에 찍혀 있다. 9초 안에 다 나온다."}, {"name": "잃을 것", "max": 15, "score": 11, "why": "돈은 7달러뿐이다. 도둑으로 몰려 잘릴 뻔하고 온 동네에 얼굴이 퍼지는 것으로 무게를 채운다."}, {"name": "중반 사건", "max": 20, "score": 17, "why": "사과를 시키고, 거짓말이 들통나고, 소리를 끈 영상이 오고, 인터넷에 오른다. 설명만 이어지는 구간은 짧다."}, {"name": "상대의 저항", "max": 15, "score": 13, "why": "영업 사원 한 사람이 끝까지 상대한다. 들킨 뒤에도 내쫓고, 자르라고 하고, 영상을 올린다."}, {"name": "결말", "max": 15, "score": 14, "why": "매장 주인이 소리를 켜서 한 번, 1년 뒤 면접에서 또 한 번 뒤집힌다. 마지막 줄은 영업 사원이 했던 말이다."}, {"name": "개연성", "max": 10, "score": 9, "why": "돈을 준 이유, 돌려 달라는 이유, 영상을 올린 이유가 이어진다. 1년 뒤 그 사람이 지원하는 건 좁은 동네라고 해도 우연이다."}, {"name": "제작", "max": 10, "score": 8, "why": "장소 세 곳, 목소리 네 명이다. 사무실에서 단역 셋이 앉아서 먹는 장면이 부담이다."}], "acts": [{"id": "act1", "name": "1막 · 가지라던 잔돈", "time": "예상 0:00–0:41", "score": 89, "good": ["첫 문장에 상대와 배신, 해고 위기가 다 들어 있다.", "냅킨을 더 갖다주고 돌아오자마자 도둑으로 몰린다."], "weak": ["사무실 사람들이 돈을 모았다는 L05를 놓치면 2막에서 직원들이 놀라는 이유가 약해진다."], "check": "첫 배달 12시 11분, 두 번째 12시 51분이다. “넣어 둬”는 앞에 있던 영업 사원과 배달원만 들었다. 사장님은 별점 협박 때문에 배달원을 다시 보낸다.", "lines": [{"id": "L01", "text": "This guy told me to keep the change, then tried to get me fired for stealing it.", "owner": false, "role": "나", "ko": "이 사람은 나더러 잔돈은 가지라고 해 놓고, 그 돈을 훔쳤다며 날 자르라고 했다."}, {"id": "L02", "text": "\"I've got you on camera. Video, audio, everything, buddy.\"", "owner": false, "role": "영업 사원", "ko": "“너 카메라에 다 찍혔어. 영상, 소리, 전부 다. 이 친구야.”"}, {"id": "L03", "text": "He forgot he's on that camera too.", "owner": false, "role": "나", "ko": "정작 자기도 그 카메라에 찍혔다는 건 까먹었다."}, {"id": "L04", "text": "Forty minutes earlier, I'm dropping off pizza at this used car lot.", "owner": false, "role": "나", "ko": "40분 전, 난 이 중고차 매장에 피자를 갖다주러 갔다."}, {"id": "L05", "text": "The whole office chipped in, but it's just this one sales guy up front.", "owner": false, "role": "나", "ko": "사무실 사람들이 돈을 모아 시켰는데, 앞에는 이 영업 사원 한 명뿐이었다."}, {"id": "L06", "text": "He hands me fifty bucks for a forty-three dollar order.", "owner": false, "role": "나", "ko": "43달러어치였는데 50달러를 줬다."}, {"id": "L07", "text": "\"You need change?\"", "owner": false, "role": "나·대사", "ko": "“잔돈 드릴까요?”"}, {"id": "L08", "text": "\"Keep it, buddy.\"", "owner": false, "role": "영업 사원", "ko": "“넣어 둬, 이 친구야.”"}, {"id": "L09", "text": "Seven bucks! So I go back out to the car and get them extra napkins.", "owner": false, "role": "나", "ko": "팁이 7달러라니! 난 차에 다시 가서 냅킨까지 더 갖다줬다."}, {"id": "L10", "text": "Back at the pizza place, my boss is on the phone saying sorry to somebody.", "owner": false, "role": "나", "ko": "피자집에 돌아왔더니 사장님이 전화로 누구한테 사과하고 있었다."}, {"id": "L11", "text": "\"Did you steal seven dollars from that car lot?\"", "owner": false, "role": "피자집 사장", "ko": "“너 그 중고차 매장에서 7달러 훔쳤냐?”"}, {"id": "L12", "text": "\"What? He told me to keep it.\"", "owner": false, "role": "나·대사", "ko": "“네? 저더러 가지라던데요?”"}, {"id": "L13", "text": "\"Well, now he wants it back, or he's giving us one star.\"", "owner": false, "role": "피자집 사장", "ko": "“이제 와서 돌려 달란다. 안 그러면 별점 한 개 준대.”"}, {"id": "L14", "text": "So I'm driving all the way back there, burning my own gas, to return a tip.", "owner": false, "role": "나", "ko": "그래서 난 내 기름값까지 써 가며, 받은 팁을 반납하러 다시 갔다."}], "words": 149}, {"id": "act2", "name": "2막 · 소리도 찍혀요?", "time": "예상 0:41–1:24", "score": 91, "good": ["소리도 녹음된다는 말을 영업 사원이 자기 입으로 한 다음에 틀어 달라고 한다.", "피자집 사장님이 소리는 어디 갔냐고 한마디로 되묻는다."], "weak": ["문답이 빨라서 네 사람 목소리가 비슷하면 누가 말하는지 헷갈린다."], "check": "직원의 질문에 영업 사원은 대답 대신 내쫓는다. L25가 거짓말한 이유를 한 번 짚어 준다. 영상 전송, 해고 요구, 거절, 게시 순서가 이어진다.", "lines": [{"id": "L15", "text": "They're still eating when I walk in. He's wiping his hands with my extra napkins.", "owner": false, "role": "나", "ko": "들어가 보니 다들 아직 먹고 있었다. 그 사람은 내가 더 갖다준 냅킨으로 손을 닦고 있었다."}, {"id": "L16", "text": "\"Put it on the desk. Now say sorry to everybody.\"", "owner": false, "role": "영업 사원", "ko": "“책상에 올려놔. 이제 여기 사람들한테 사과해.”"}, {"id": "L17", "text": "\"You told me to keep it.\"", "owner": false, "role": "나·대사", "ko": "“저한테 가지라고 하셨잖아요.”"}, {"id": "L18", "text": "\"I've got you on camera walking out with it.\"", "owner": false, "role": "영업 사원", "ko": "“너 카메라에 다 찍혔어. 그 돈 들고 나가는 거.”"}, {"id": "L19", "text": "\"With sound?\"", "owner": false, "role": "나·대사", "ko": "“소리도요?”"}, {"id": "L20", "text": "\"Video, audio, everything, buddy.\"", "owner": false, "role": "영업 사원", "ko": "“영상, 소리, 전부 다. 이 친구야.”"}, {"id": "L21", "text": "\"Great. Play the part where you told me to keep it.\"", "owner": false, "role": "나·대사", "ko": "“잘됐네요. 저한테 가지라고 하신 부분 틀어 주세요.”"}, {"id": "L22", "text": "Everybody stops chewing.", "owner": false, "role": "나", "ko": "다들 씹던 걸 멈췄다."}, {"id": "L23", "text": "\"Wait, you said he stole our change.\"", "owner": false, "role": "사무실 직원", "ko": "“잠깐, 쟤가 우리 잔돈 훔쳐 갔다며?”"}, {"id": "L24", "text": "\"Get out before I put my foot in your ass.\"", "owner": false, "role": "영업 사원", "ko": "“엉덩이 걷어차이기 전에 당장 나가.”"}, {"id": "L25", "text": "He'd tipped me with their money, then blamed me when they asked for it back.", "owner": false, "role": "나", "ko": "알고 보니 남의 돈으로 팁을 주고는, 다들 잔돈을 찾으니까 나한테 뒤집어씌운 거였다."}, {"id": "L26", "text": "I'm not even back yet, and he's already sent my boss the video.", "owner": false, "role": "나", "ko": "내가 가게에 도착하기도 전에, 그 사람은 벌써 우리 사장님한테 영상을 보내 놨다."}, {"id": "L27", "text": "It's just me in my red hoodie, handing over the money. He'd turned the sound off.", "owner": false, "role": "나", "ko": "빨간 후드를 입은 내가 돈을 내놓는 장면뿐이었다. 그것도 소리는 꺼 놓고."}, {"id": "L28", "text": "\"He says I fire you, or he puts this online.\"", "owner": false, "role": "피자집 사장", "ko": "“널 안 자르면 이걸 인터넷에 올리겠대.”"}, {"id": "L29", "text": "\"What'd you tell him?\"", "owner": false, "role": "나·대사", "ko": "“그래서 뭐라고 하셨어요?”"}, {"id": "L30", "text": "\"I asked him where the sound went.\"", "owner": false, "role": "피자집 사장", "ko": "“소리는 어디 갔냐고 했지.”"}, {"id": "L31", "text": "So that night, he posts it on the car lot's page and calls it \"Pizza Guy Caught Stealing.\"", "owner": false, "role": "나", "ko": "그날 밤 그 사람은 매장 계정에 그 영상을 올렸다. 제목은 ‘돈 훔치다 걸린 피자 배달원’이었다."}], "words": 160}, {"id": "act3", "name": "3막 · 소리를 켜 보세요", "time": "예상 1:24–2:17", "score": 85, "good": ["첫 배달 영상을 틀어야 “넣어 둬”가 나온다. 매장 주인과 관객이 같은 순간에 확인한다.", "7달러를 돌려주는 사람이 나타난 뒤 면접에서 둘의 자리가 바뀐다."], "weak": ["L47부터 L51까지 약 17초가 내레이션이다. 그림이 네 번 바뀌어야 처지지 않는다.", "1년 뒤 같은 사람이 지원하는 건 우연이다."], "check": "잘린 사람은 매장 주인이 아니라 영업 사원이라고 짚었다. 후원금은 한 줄 요약에서 7달러 봉투를 받는 대화로 바꿨다. 마지막 대사 뒤에 설명을 붙이지 않는다.", "lines": [{"id": "L32", "text": "By morning, the whole town's seen it.", "owner": false, "role": "나", "ko": "아침이 되자 온 동네가 그 영상을 봤다."}, {"id": "L33", "text": "He figured they'd all come after me. Turns out a lot of people have worked for tips.", "owner": false, "role": "나", "ko": "그 사람은 다들 나를 욕할 줄 알았다. 근데 세상엔 팁 받고 일해 본 사람이 참 많았다."}, {"id": "L34", "text": "\"That car lot's got so many one-star reviews, they called the cops.\"", "owner": false, "role": "피자집 사장", "ko": "“그 매장에 별점 한 개가 하도 달려서 경찰까지 불렀대.”"}, {"id": "L35", "text": "\"On who?\"", "owner": false, "role": "나·대사", "ko": "“누구를 잡으라고요?”"}, {"id": "L36", "text": "\"No idea. But their owner's on the phone, asking how to make it stop.\"", "owner": false, "role": "피자집 사장", "ko": "“나야 모르지. 근데 지금 거기 사장한테 전화 왔어. 어떻게 하면 멈추냐는데?”"}, {"id": "L37", "text": "\"Tell him to play the first delivery, with the sound on.\"", "owner": false, "role": "나·대사", "ko": "“첫 배달 때 영상을 틀어 보라고 하세요. 소리 켜고요.”"}, {"id": "L38", "text": "So he does, with us still on the line.", "owner": false, "role": "나", "ko": "그쪽 사장님은 전화도 안 끊고 바로 영상을 틀었다."}, {"id": "L39", "text": "\"You need change?\"", "owner": false, "role": "나·녹화", "ko": "“잔돈 드릴까요?”"}, {"id": "L40", "text": "\"Keep it, buddy.\"", "owner": false, "role": "영업 사원·녹화", "ko": "“넣어 둬, 이 친구야.”"}, {"id": "L41", "text": "\"I can explain.\"", "owner": false, "role": "영업 사원", "ko": "“사장님, 그게 아니라요.”"}, {"id": "L42", "text": "\"He says he'll call us back.\"", "owner": false, "role": "피자집 사장", "ko": "“이따 다시 전화하겠대.”"}, {"id": "L43", "text": "So I kept my job, and the sales guy lost his.", "owner": false, "role": "나", "ko": "그래서 난 안 잘렸고, 그 영업 사원이 잘렸다."}, {"id": "L44", "text": "\"Hey, some lady just sent you seven dollars.\"", "owner": false, "role": "피자집 사장", "ko": "“야, 어떤 아주머니가 너한테 7달러를 보냈는데?”"}, {"id": "L45", "text": "\"What for?\"", "owner": false, "role": "나·대사", "ko": "“왜요?”"}, {"id": "L46", "text": "\"She says it's your tip.\"", "owner": false, "role": "피자집 사장", "ko": "“네 팁이래.”"}, {"id": "L47", "text": "Then people all over started doing it. It added up to thirty thousand dollars.", "owner": false, "role": "나", "ko": "그러자 여기저기서 보내오기 시작했다. 다 모으니 3만 달러였다."}, {"id": "L48", "text": "A year later, I've got an office job. I hire salespeople now.", "owner": false, "role": "나", "ko": "1년 뒤, 난 사무실에 취직했다. 영업 사원을 뽑는 일이다."}, {"id": "L49", "text": "It's a small town, so guess whose application comes in. Under \"reason for leaving,\" he wrote \"misunderstanding.\"", "owner": false, "role": "나", "ko": "좁은 동네다 보니, 바로 그 영업 사원의 지원서가 들어왔다. 퇴사 사유에는 ‘오해’라고 적혀 있었다."}, {"id": "L50", "text": "Yeah, I'm doing that interview myself.", "owner": false, "role": "나", "ko": "당연히 그 면접은 내가 직접 보기로 했다."}, {"id": "L51", "text": "He pops up on my screen with this big smile, and then he sees me.", "owner": false, "role": "나", "ko": "활짝 웃으며 화면에 나타난 그 사람이, 나를 봤다."}, {"id": "L52", "text": "\"Oh, no.\"", "owner": false, "role": "영업 사원", "ko": "“아, 망했다.”"}, {"id": "L53", "text": "\"Before we start, I've got you on camera.\"", "owner": false, "role": "나·대사", "ko": "“시작하기 전에요, 지금 카메라에 다 찍히고 있어요.”"}, {"id": "L54", "text": "\"With sound?\"", "owner": false, "role": "영업 사원", "ko": "“소리도요?”"}, {"id": "L55", "text": "\"Video, audio, everything, buddy.\"", "owner": false, "role": "나·대사", "ko": "“영상, 소리, 전부 다. 이 친구야.”"}], "words": 193}], "owner_edited": [], "titles": ["I Got Accused of Stealing My Own Tip 🍕", "This $7 Tip Got Somebody Fired 🍕", "He Forgot the Camera Records Sound 📹"], "ko_titles": ["내 팁을 훔친 도둑으로 몰렸다 🍕", "팁 7달러 때문에 누군가 잘렸다 🍕", "그 카메라는 소리도 녹음됐다 📹"], "facts": ["2015년 1월 미국 매사추세츠주의 중고차 매장에 피자를 배달한 사람이 42달러 남짓한 음식값으로 50달러를 받았다. 매장이 돌려 달라고 해서 7달러를 다시 가져다줬다.", "매장 카메라에 “영상, 소리, 전부 다 찍혔어, 이 친구야”라는 말과 엉덩이를 걷어차겠다는 협박이 녹음됐다. 두 말은 서로 다른 직원이 했다.", "매장은 그 영상을 피자집 사장에게 보냈고 배달원은 경고를 받았다. 배달원을 자르라는 말도 녹화에 남았다.", "영상이 퍼지자 비난은 매장으로 갔고 매장은 경찰에 연락했다. 매장 주인은 사과하고 기부 의사를 밝혔다.", "사람들이 배달원에게 3만 달러가 넘는 돈을 보냈다. 7달러씩 낸 사람이 많았다.", "1년 뒤 그 배달원은 회사에서 사람 뽑는 일을 하고 있었다."], "bridges": ["첫 배달 때 “넣어 둬, 이 친구야”라고 한 말과 그 소리가 녹음됐다는 설정.", "직원들이 모은 돈으로 팁을 주고 배달원에게 뒤집어씌운 일, 별점 한 개 협박, 직원들 앞에서 시킨 사과.", "피자집 사장님이 배달원 편을 드는 대화, 소리를 끈 영상, ‘돈 훔치다 걸린 피자 배달원’이라는 제목.", "매장 주인이 전화로 첫 배달 영상을 틀어 보고 영업 사원을 자르는 장면.", "7달러가 든 봉투를 사장님이 건네는 장면. 실제로는 전직 식당 종업원이 온라인 모금을 열었다.", "영업 사원이 1년 뒤 지원해서 배달원에게 면접을 보는 결말. 매장 직원 여러 명의 말과 행동을 영업 사원 한 사람에게 모았다."], "sources": [["Andy Jiang 원작", "https://www.youtube.com/shorts/oQRB2r8bndg"], ["CNN 보도", "https://www.youtube.com/watch?v=Y2d2HLdBF88"], ["매장 카메라 원본", "https://www.youtube.com/watch?v=s6Kxv_q9cTQ"], ["배달원 인터뷰", "https://www.youtube.com/watch?v=NPCOOoixuTs"], ["1년 뒤 근황 · WBSM", "https://wbsm.com/jarrid-tansey-on-his-life-one-year-after-fr-auto-incident-video/"], ["FOX 5 모금 경위", "https://www.fox5dc.com/news/31k-raised-for-stiffed-pizza-delivery-man"]], "revision": {"title": "1차와 달라진 일곱 장면", "note": "상대가 처음 시비를 거는 시각이 약 41초에서 4.5초로 당겨졌습니다. 장면을 누르면 1차와 2차 대사가 나란히 열립니다. 시각은 3화에서 잰 영어 발화 속도로 계산한 예상치입니다.", "from": "1차", "to": "2차", "cuts": [{"time": "약 0:00–0:09", "name": "첫 장면", "reason": "거스름돈을 배달했다는 수수께끼 대신 상대가 한 짓부터 보여 준다. 보안 카메라 화면으로 시작해서, 카메라를 가리키는 영업 사원이 한가운데 찍힌 모습으로 끝난다.", "before": "My second delivery to that car dealership was seven bucks in change. The first time, I brought them pizza. It came to forty-three dollars, and everybody in the office chipped in.", "before_ko": "그날 중고차 매장에 두 번째로 배달한 건 거스름돈 7달러였다. 처음엔 피자를 배달했다. 피자값 43달러를 사무실 직원들이 모아서 냈다.", "lines": ["L01", "L02", "L03"], "open": true}, {"time": "약 0:12–0:20", "name": "50달러를 낸 이유", "reason": "45달러를 낸 뒤 5달러를 더 얹어 주는 이유가 없었다. 이제 영업 사원이 직접 넣어 두라고 한다.", "before": "The guy at the front desk handed me two twenties and a five. I pulled out two singles. Before I could hand them over, he gave me another five. I figured that was a seven-dollar tip, so I put the singles back in my pocket.", "before_ko": "앞에 앉은 직원이 20달러짜리 두 장에 5달러짜리 한 장을 건넸다. 거스름돈으로 1달러짜리 두 장을 꺼냈는데, 건네기도 전에 그 사람이 5달러짜리를 한 장 더 줬다. 7달러가 팁인 줄 알고 1달러짜리 두 장을 도로 주머니에 넣었다.", "lines": ["L05", "L06", "L07", "L08"], "open": false}, {"time": "약 0:24–0:41", "name": "다시 불려 간 이유", "reason": "사장님이 이유 없이 배달원을 돌려보냈다. 이제 별점 한 개 협박이 있다. 이 별점은 3막에서 매장으로 돌아간다.", "before": "When I get back to the shop, my boss is on the phone. \"It's the car dealership.\" \"What'd I forget?\" \"They want you to bring back their seven dollars.\"", "before_ko": "가게로 돌아왔더니 사장님이 통화 중이었다. “그 중고차 매장인데.” “제가 뭘 빠뜨렸어요?” “7달러 도로 갖다 달래.”", "lines": ["L10", "L11", "L12", "L13", "L14"], "open": false}, {"time": "약 0:45–1:05", "name": "두 번째 방문", "reason": "주인공이 한마디 부탁하고 면박을 듣던 장면이다. 이제 소리도 녹음되냐고 물어 영업 사원의 거짓말을 직원들 앞에서 드러낸다.", "before": "\"Hey, forty-five would've covered it. What was the other five for?\" \"That's what the guys gave me. We split the change.\" \"Next time, just let me know you need change. Saves me a trip.\" \"Your boss already apologized for you. You want me to call him again?\"", "before_ko": "“저기, 45달러면 되잖아요. 5달러는 왜 한 장 더 주셨어요?” “사람들이 준 돈 그대로 드린 거예요. 잔돈은 저희끼리 나누고요.” “다음엔 잔돈 필요하다고 미리 말씀 좀 해 주세요. 저도 두 번 안 와도 되잖아요.” “그쪽 사장님이 벌써 대신 사과하셨어요. 또 전화해 드려요?”", "lines": ["L16", "L17", "L18", "L19", "L20", "L21", "L22", "L23", "L24", "L25"], "open": false}, {"time": "약 1:05–1:24", "name": "영상이 퍼진 이유", "reason": "누가 왜 올렸는지 빠져 있었다. 이제 소리를 끈 영상으로 해고를 요구하고, 사장님이 거절하자 매장 계정에 올린다.", "before": "There I am on YouTube in my red hoodie, counting out seven bucks. Somebody had posted the dealership's security video and called it 'Irate Pizza Driver.' I turn it up to hear how mad I sound. I see myself walk out, so I go to hand the phone back. \"Hang on. Listen to this part.\" This guy at the next desk, who never said a word to me, goes,", "before_ko": "유튜브 영상 속에서 빨간 후드를 입은 내가 7달러를 세고 있었다. 누군가 매장 CCTV 영상을 ‘화난 피자 배달원’이란 제목으로 올린 거였다. 내가 얼마나 화난 것처럼 들리나 궁금해서 소리까지 키워 봤다. 영상 속 내가 문을 나서길래 휴대폰을 돌려드리려 했다. “잠깐만. 여기 좀 들어 봐.” 나한테 한마디도 안 하던 옆자리 직원 목소리가 들렸다.", "lines": ["L26", "L27", "L28", "L29", "L30", "L31"], "open": false}, {"time": "약 1:35–1:52", "name": "매장 주인의 전화", "reason": "라디오 소식으로 전하던 결과를 통화 장면으로 바꿨다. 매장 주인이 소리를 켜는 순간 거짓말이 들통난다.", "before": "People saw the video and flooded the dealership's page with bad reviews. That Friday, the guy who wanted me fired went on the radio. He said his boss had suspended him.", "before_ko": "영상을 본 사람들이 매장 리뷰에 항의 글을 쏟아냈다. 금요일엔 날 자르라던 직원이 라디오에 나왔다. 매장 사장님이 당분간 출근하지 말라고 했단다.", "lines": ["L36", "L37", "L38", "L39", "L40", "L41", "L42", "L43"], "open": false}, {"time": "약 2:00–2:17", "name": "마지막 장면", "reason": "3만 1천 달러가 나온 뒤에 전화 한 통으로 끝나 힘이 빠졌다. 이제 1년 뒤 면접에서 영업 사원이 자기가 했던 말을 듣는다.", "before": "Back at the shop, my boss is on the phone again. \"It's the car dealership.\" \"Again? Did I give them the wrong change?\" \"No, it's the owner. He wants to know where to send your tip.\"", "before_ko": "가게에 돌아왔더니 사장님이 또 통화 중이었다. “그 중고차 매장인데.” “또요? 제가 잔돈을 잘못 드렸대요?” “아니. 거기 사장님이 네 팁을 어디로 보내면 되냐는데?”", "lines": ["L48", "L49", "L50", "L51", "L52", "L53", "L54", "L55"], "open": false}]}};
-const STORAGE_KEY = "hood-" + DATA.id + "-state";
-const THEME_KEY = "hood-review-theme";
-const CATS = ["말투", "개연성", "사실", "길이·속도", "기타"];
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let state = { verdicts: {}, notes: [], title: null };
-let openLine = null, curCat = CATS[0];
-function applyTheme(t) { if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
-try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) {}
-let tt = null;
-function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
-function enc(o) { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ""; b.forEach((x) => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
-function dec(s) { const p = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4); const bin = atob(p); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(u)); }
-function load() {
-  try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (r) state = Object.assign(state, r); } catch (e) {}
-  const h = location.hash.slice(1);
-  if (h.startsWith("s=")) { try { const inc = dec(h.slice(2)); const ids = new Set(state.notes.map((n) => n.id)); let a = 0;
-    (inc.notes || []).forEach((n) => { if (n && n.id && !ids.has(n.id)) { state.notes.push(n); a++; } });
-    Object.assign(state.verdicts, inc.verdicts || {}); if (inc.title != null) state.title = inc.title; save();
-    history.replaceState(null, "", location.pathname); setTimeout(() => toast(a ? `링크에서 메모 ${a}개를 불러왔어요.` : "링크의 검수 상태를 불러왔어요."), 250); } catch (e) {} }
-}
-function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-const allLines = DATA.acts.flatMap((a) => a.lines.map((l) => ({ ...l, act: a.id })));
-const lineById = (id) => allLines.find((l) => l.id === id);
-const color = (p) => p >= 0.85 ? "var(--ok)" : p >= 0.7 ? "var(--warn)" : "var(--bad)";
-function hl(t) { return esc(t).replace(/&quot;(.*?)&quot;/g, '<span class="q">&quot;$1&quot;</span>'); }
+// Notes live in the same Cloudflare D1 store as the film notes: collection "notes" (ep = page id, line, text, done, reply),
+// verdict and title pick in "episodes/<page id>". This browser keeps a copy of anything the server has not confirmed yet.
+const EP = DATA.id, HOME = "https://hoodie-review.pages.dev";
+const API = (location.origin === HOME || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : HOME) + "/api/c/";
+const OLD_KEY = "hood-" + EP + "-state", KEY = "hood-" + EP + "-pending", LANG_KEY = "hood-review-lang";
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const write = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lines = DATA.acts.flatMap((a) => a.lines), byId = Object.fromEntries(lines.map((l) => [l.id, l]));
+const answered = Object.fromEntries((DATA.answered || []).map((x) => [x.line, x]));
+const clock = (s) => Math.floor(s / 60) + "분 " + Math.round(s % 60) + "초";
+let notes = [], pending = read(KEY) || { notes: [], pick: null }, pick = { ...(pending.pick || {}) }, online = null, busy = false, tt;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
 
-function render() {
-  const L = DATA.lint, open = state.notes.filter((n) => !n.done).length;
-  const okN = DATA.acts.filter((a) => state.verdicts[a.id] === "ok").length, fixN = DATA.acts.filter((a) => state.verdicts[a.id] === "fix").length;
-  const dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  let h = `<header><div><h1>${esc(DATA.film)} 대본 검수표</h1>
-    <p class="sub">${esc(DATA.draft)} · 작성 ${esc(DATA.writer)} · ${esc(DATA.checked_by)} · ${esc(DATA.date)}<br>원작 · ${esc(DATA.source)}</p></div>
-    <div class="summary"><a class="pill" href="./">← WebGL 검수표</a><span class="pill ok">통과 <b>${okN}</b>/3</span><span class="pill warn">수정 <b>${fixN}</b></span><span class="pill">열린 메모 <b>${open}</b></span>
-    <button class="themeBtn" id="theme">${dark ? "라이트" : "다크"}</button></div></header>`;
-  if (DATA.bilingual) {
-    const clock = s => Math.floor(s/60) + "분 " + s%60 + "초";
-    const length = DATA.recording
-      ? `영어 영상 ${(DATA.recording.frames / DATA.recording.fps).toFixed(2)}초 · 한국어 예상 낭독 ${clock(DATA.ko_seconds)}`
-      : `예상 낭독 · 한국어 ${clock(DATA.ko_seconds)} · 영어 ${clock(L.cast_sec ?? L.spoken_sec)}`;
-    h += `<nav class="jump" aria-label="대본 바로가기">${DATA.acts.map(a => `<a class="btn" href="#${a.id}">${esc(a.name)}</a>`).join("")}<a class="pill" href="#sources">실화와 각색</a>
-      <span class="sub">${length} · 막별 시각은 영어 기준</span></nav>`;
-  }
-  if (DATA.revision) {
-    const rev = DATA.revision;
-    const prev = document.querySelectorAll("details[data-change]");
-    h += `<section class="card edits"><h2>${esc(rev.title)}</h2><p class="sub">${esc(rev.note)}</p>
-      ${rev.cuts.map((item, i) => {
-        const lines = item.lines.map(lineById);
-        const isOpen = prev[i]?.open ?? item.open;
-        return `<details data-change="${i}" ${isOpen ? "open" : ""}><summary>${esc(item.time)} · ${esc(item.name)}</summary>
-          <p>${esc(item.reason)}</p><div class="gw">
-            <div class="w"><h4>${esc(rev.from || "현재 영상")}</h4>
-              ${item.before_ko ? `<p lang="ko">${esc(item.before_ko)}</p>` : ""}
-              <p lang="en">${esc(item.before)}</p></div>
-            <div class="g"><h4>${esc(rev.to || "수정안")} · ${esc(item.lines.join(" / "))}</h4>
-              ${item.before_ko ? `<p lang="ko">${lines.map(l => esc(l.ko)).join(" ")}</p>` : ""}
-              <p lang="en">${lines.map(l => esc(l.text)).join(" ")}</p></div>
-          </div></details>`;
-      }).join("")}</section>`;
-  }
-  h += `<section class="grid2"><div class="card"><h3>스토리 점수 (100점 채점표)</h3><div class="big">${DATA.story_total}<small> / 100 · 기준 85</small></div>
-    <ul class="rows">${DATA.story_rows.map((r) => `<li><span class="nm">${esc(r.name)}</span><span class="sc">${r.score}/${r.max}</span>
-      <div class="bar"><i style="width:${r.score / r.max * 100}%;background:${color(r.score / r.max)}"></i></div><span class="why">${esc(r.why)}</span></li>`).join("")}</ul></div>
-    <div class="card"><h3>영어 대본 자동 검사</h3><div class="lint">
-      <div><b>${L.words}</b><span>단어</span></div><div><b>~${Math.floor(L.spoken_sec / 60)}:${String(L.spoken_sec % 60).padStart(2, "0")}</b><span>예상 낭독 (237 wpm)</span></div>
-      <div><b>${L.fk}</b><span>FK 난이도 (2.5–4.0)</span></div><div><b>${L.avg}</b><span>문장당 단어</span></div>
-      <div><b>${L.short}</b><span>짧은 문장</span></div><div><b>${L.dialogue}</b><span>대사 줄</span></div>
-      <div><b style="color:var(--ok)">${L.fail}</b><span>FAIL</span></div><div><b style="color:var(${L.warn ? "--warn" : "--ok"})">${L.warn}</b><span>WARN</span></div></div>
-      ${L.note ? `<p class="sub">${esc(L.note)}</p>` : ""}
-      <h3>막별 점수</h3><ul class="rows">${DATA.acts.map((a) => `<li><span class="nm">${esc(a.name.split(" · ")[0])}</span><span class="sc">${a.score}</span><div class="bar"><i style="width:${a.score}%;background:${color(a.score / 100)}"></i></div></li>`).join("")}</ul>
-      <h3>제목 고르기</h3><div class="titles">${DATA.titles.map((t, i) => `<button class="btn ${state.title === i ? "on" : ""}" data-title="${i}">${i + 1}. ${DATA.ko_titles ? esc(DATA.ko_titles[i]) + "<br>" : ""}${esc(t)}${i === 0 ? "  (추천)" : ""}</button>`).join("")}</div></div></section>`;
-  DATA.acts.forEach((a) => {
-    const v = state.verdicts[a.id];
-    h += `<section class="card" id="${a.id}"><div class="actHead"><div><h2>${esc(a.name)}</h2><div class="meta"><span>${esc(a.time)}</span><span><b>${a.words}</b> 단어</span></div></div>
-      <div class="actScore">${a.score}<small> / 100</small></div></div>
-      <div class="gw"><div class="g"><h4>좋은 점</h4><ul>${a.good.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div class="w"><h4>약점</h4><ul>${a.weak.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
-      <div class="chk">3막 검사 · ${esc(a.check)}</div>
-      <ol class="lines">${a.lines.map((l) => {
-        const ns = state.notes.filter((n) => n.line === l.id && !n.done).length;
-        const when = l.at ? ` · ${esc(l.at)} · ${l.retake ? "영어 재녹음" : "영어 원음 유지"}` : "";
-        const ko = l.ko ? `<span class="speaker">${esc(l.role)}${when}</span><span class="ko">${esc(l.ko)}</span>` : "";
-        let row = `<li class="ln ${ns ? "has" : ""}"><span class="id">${l.id}</span><span class="tx">${ko}<span class="en" lang="en">${hl(l.text)}${l.owner ? '<span class="own">대표 수정</span>' : ""}</span></span>
-          <span class="lnAct"><button class="btn sm" data-note="${l.id}">${ns ? "메모 " + ns : "메모"}</button></span>`;
-        if (openLine === l.id) row += `<div class="composer"><div class="cats">${CATS.map((c) => `<button class="catBtn ${c === curCat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("")}</div>
-          <textarea id="ntext" placeholder="${l.id}에 대한 메모 (예: 이 줄 더 자연스럽게)"></textarea><div class="decide"><button class="btn on" id="nsave">저장</button><button class="btn" id="ncancel">닫기</button></div></div>`;
-        return row + `</li>`; }).join("")}</ol>
-      <div class="decide"><button class="btn v-ok ${v === "ok" ? "on" : ""}" data-v="${a.id}:ok">이 막 통과</button><button class="btn v-fix ${v === "fix" ? "on" : ""}" data-v="${a.id}:fix">수정 필요</button></div></section>`;
-  });
-  const notes = state.notes.slice().sort((x, y) => x.line.localeCompare(y.line));
-  h += `<section class="card"><h3>메모 <span class="decide"><button class="btn sm on" id="copyMd">채팅용 복사 (${open}개)</button><button class="btn sm" id="copyLink">공유 링크</button></span></h3>
-    ${notes.length ? `<ul class="notes">${notes.map((n) => `<li class="note ${n.done ? "done" : ""}"><span class="tt">${n.line}</span><div><span class="cat">${esc(n.cat)}</span><div class="txt">${esc(n.text)}</div></div>
-      <span class="acts"><button class="btn sm" data-done="${n.id}">${n.done ? "되돌리기" : "완료"}</button><button class="btn sm" data-del="${n.id}">삭제</button></span></li>`).join("")}</ul>` : `<p class="empty">줄 옆의 [메모]를 눌러 남겨 주세요. 브라우저에 자동 저장되고, 끝나면 [채팅용 복사]로 한 번에 보내시면 됩니다.</p>`}</section>`;
-  h += `<section class="card" id="sources"><details><summary>보도로 확인한 사실</summary><ul>${DATA.facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
-    <details><summary>각색과 창작 · 장면, 대사, 결말</summary><ul>${DATA.bridges.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
-    <div class="jump">${(DATA.sources || []).filter(([, url]) => url.startsWith("https://")).map(([name,url]) => `<a class="pill" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join("")}</div></section>`;
-  $("#app").innerHTML = h;
-  bind();
+async function api(path, method = "GET", body) {
+  const r = await fetch(API + path, { method, cache: "no-store", headers: body ? { "content-type": "application/json" } : {}, body: body && JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
 }
-function bind() {
-  $("#theme").onclick = () => { const d = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-    const n = d ? "light" : "dark"; applyTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) {} render(); };
-  document.querySelectorAll("[data-title]").forEach((b) => b.onclick = () => { const i = +b.dataset.title; state.title = state.title === i ? null : i; save(); render(); });
-  document.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { const [a, v] = b.dataset.v.split(":"); state.verdicts[a] = state.verdicts[a] === v ? undefined : v; save(); render(); });
-  document.querySelectorAll("[data-note]").forEach((b) => b.onclick = () => { openLine = openLine === b.dataset.note ? null : b.dataset.note; render(); setTimeout(() => $("#ntext")?.focus(), 30); });
-  document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => { curCat = b.dataset.cat; const t = $("#ntext").value; render(); $("#ntext").value = t; $("#ntext").focus(); });
-  const ns = $("#nsave"); if (ns) ns.onclick = () => { const t = $("#ntext").value.trim(); if (!t) { toast("메모 내용을 적어 주세요."); return; }
-    state.notes.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), line: openLine, cat: curCat, text: t, done: false }); openLine = null; save(); render(); toast("메모를 저장했어요."); };
-  const nc = $("#ncancel"); if (nc) nc.onclick = () => { openLine = null; render(); };
-  document.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => { const n = state.notes.find((x) => x.id === b.dataset.done); n.done = !n.done; save(); render(); });
-  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { state.notes = state.notes.filter((x) => x.id !== b.dataset.del); save(); render(); });
-  $("#copyMd").onclick = () => copy(md(), "채팅용 메모를 복사했어요! 그대로 붙여넣으세요.");
-  $("#copyLink").onclick = () => copy(`${location.origin}${location.pathname}#s=${enc(state)}`, "공유 링크를 복사했어요.");
+const same = (a, b) => a.line === b.line && a.text === b.text;
+const keep = () => write(KEY, pending.notes.length || pending.pick ? pending : null);
+// Notes written before 2026-12-22 were only in this browser: queue them once, then drop the old copy.
+(() => {
+  const old = read(OLD_KEY); if (!old) return;
+  (old.notes || []).forEach((n) => pending.notes.push({ key: crypto.randomUUID(), line: n.line, text: n.text, done: !!n.done, at: new Date().toISOString() }));
+  if (old.title != null) pick = { title: old.title }, pending.pick = pick;
+  keep(); write(OLD_KEY, null);
+})();
+
+async function sync() {
+  if (busy) return; busy = true;
+  try {
+    let rows = (await api("notes")).filter((r) => r.data.ep === EP).map((r) => ({ key: r.id, ...r.data }));
+    for (const n of [...pending.notes]) {
+      if (!rows.some((r) => same(r, n))) {
+        const l = byId[n.line] || {};
+        const d = { ep: EP, ver: DATA.draft, line: n.line, en: l.text || "", ko: l.ko || "", text: n.text, done: n.done, at: n.at };
+        await api("notes/" + n.key, "PUT", d); rows.push({ key: n.key, ...d });
+      }
+      pending.notes = pending.notes.filter((x) => x !== n); keep();
+    }
+    if (pending.pick) { const p = pending.pick; await api("episodes/" + EP, "PUT", p); if (pending.pick === p) pending.pick = null; keep(); }
+    else { const p = (await api("episodes")).find((r) => r.id === EP)?.data || {}; if (!pending.pick) pick = p; }
+    notes = rows; online = true;
+  } catch (e) { online = false; }
+  busy = false; paint();
+}
+
+function build() {
+  const L = DATA.lint || {}, en = DATA.recording ? DATA.recording.frames / DATA.recording.fps : (L.cast_sec ?? L.spoken_sec);
+  const ask = DATA.ask || [];
+  $("#app").innerHTML = `
+  <header><a href="./">← 검수표</a><h1>${esc(DATA.film)}</h1>
+    <p class="sub">${esc(DATA.draft)}${en ? ` · 영어 ${clock(en)}` : ""}${DATA.ko_seconds ? ` · 한국어 ${clock(DATA.ko_seconds)}` : ""}</p></header>
+  ${ask.length ? `<section class="ask"><strong>이번에 봐 주세요</strong><ul>${ask.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+  <div class="bar"><div class="seg" role="group" aria-label="보이는 언어">${[["both", "한·영"], ["ko", "한국어"], ["en", "영어"]].map(([v, t]) => `<button data-l="${v}">${t}</button>`).join("")}</div>
+    <button class="btn" id="count"></button></div>
+  ${DATA.acts.map((a) => `<section class="act" id="${esc(a.id)}"><header><h2>${esc(a.name)}</h2><span class="sub">${esc(a.time)}</span></header>
+    <ol class="lines">${a.lines.map((l) => { const x = answered[l.id];
+      return `<li class="ln" data-line="${l.id}"><div><div class="who">${l.id}${l.role ? " · " + esc(l.role) : ""}${l.at ? " · " + esc(l.at) : ""}${x ? " · <b>메모 반영</b>" : ""}</div>
+        ${l.ko ? `<div class="ko">${esc(l.ko)}</div>` : ""}<div class="${l.ko ? "en" : ""}" lang="en">${esc(l.text)}</div></div>
+        <button class="add" aria-label="${l.id}에 메모 남기기">메모</button><div class="under"><div class="ns under"></div></div></li>`; }).join("")}</ol></section>`).join("")}
+  <section class="end" id="end"><h2>다 보셨으면</h2>
+    <div class="titles" role="group" aria-label="제목 고르기"><span class="sub">제목을 골라 주세요.</span>${DATA.titles.map((t, i) => `<button class="btn" data-title="${i}">${esc(DATA.ko_titles?.[i] || t)}${i === 0 ? " · 추천" : ""}${DATA.ko_titles ? `<small>${esc(t)}</small>` : ""}</button>`).join("")}</div>
+    <div class="row" role="group" aria-label="대본 결정"><button class="btn" data-v="ok">이 대본으로 통과</button><button class="btn fix" data-v="fix">수정 필요</button></div>
+    <p class="sub" id="saved"></p></section>
+  <section class="more">${more()}</section>`;
+  const lang = read(LANG_KEY) || "both"; setLang(["both", "ko", "en"].includes(lang) ? lang : "both");
+  $$(".seg button").forEach((b) => b.onclick = () => setLang(b.dataset.l));
+  $$(".add").forEach((b) => b.onclick = () => compose(b.closest(".ln")));
+  $$("[data-title]").forEach((b) => b.onclick = () => { const i = +b.dataset.title; choose({ title: pick.title === i ? null : i }); });
+  $$("[data-v]").forEach((b) => b.onclick = () => choose({ verdict: pick.verdict === b.dataset.v ? "" : b.dataset.v }));
+  $("#count").onclick = () => { const f = $$(".ln").find((x) => $(".note:not(.done)", x)); (f || $("#end")).scrollIntoView({ block: "center" }); };
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(md()); toast("복사했어요. 채팅에 붙여넣으세요."); } catch (e) { toast("복사하지 못했어요."); } };
+}
+function more() {
+  const L = DATA.lint || {}, li = (xs) => `<ul>${(xs || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`, rev = DATA.revision, out = [];
+  if (rev) out.push([rev.title || "이전 차수와 비교", `<p>${esc(rev.note)}</p>` + rev.cuts.map((c) => `<div class="cmp"><strong>${esc(c.name)}</strong><p>${esc(c.reason)}</p>
+    <p class="sub">${esc(rev.from || "이전")} · ${esc(c.before_ko || c.before)}</p><p>${esc(rev.to || "이번")} · ${c.lines.map((i) => esc(byId[i]?.ko || byId[i]?.text)).join(" ")}</p></div>`).join("")]);
+  out.push([`점검 결과 · ${DATA.story_total}점 (기준 85점)`, `<ul>${DATA.story_rows.map((r) => `<li><strong>${esc(r.name)} ${r.score}/${r.max}</strong> ${esc(r.why)}</li>`).join("")}</ul>
+    ${DATA.acts.map((a) => `<h3>${esc(a.name)} · ${a.score}점</h3>${li([...(a.weak || []), a.check].filter(Boolean))}`).join("")}
+    <p class="sub">영어 ${L.words}단어 · 난이도 ${L.fk} · 문장당 ${L.avg}단어 · 자동 검사 실패 ${L.fail}건, 경고 ${L.warn}건. ${esc(L.note)}</p>`]);
+  out.push(["실화와 각색", `<h3>보도로 확인한 사실</h3>${li(DATA.facts)}<h3>지어낸 부분</h3>${li(DATA.bridges)}
+    <p>${(DATA.sources || []).filter(([, u]) => u.startsWith("https://")).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p>`]);
+  out.push(["메모를 채팅으로 보내기", `<p>메모는 자동으로 저장되니 보통은 필요 없습니다. 저장이 안 될 때만 쓰세요.</p><div class="row"><button class="btn" id="copy">메모 복사</button></div>`]);
+  return out.map(([t, h]) => `<details><summary>${esc(t)}</summary><div class="in">${h}</div></details>`).join("");
+}
+function setLang(v) { document.body.dataset.lang = v; write(LANG_KEY, v); $$(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === v)); }
+
+function compose(li) {
+  const open = $(".composer"); if (open) { const was = open.closest(".ln"); if ($("textarea", open).value.trim() && was !== li) { toast("쓰던 메모를 먼저 저장하거나 닫아 주세요."); $("textarea", open).focus(); return; } open.remove(); if (was === li) return; }
+  const box = document.createElement("form"); box.className = "composer under";
+  box.innerHTML = `<textarea aria-label="${li.dataset.line} 메모" placeholder="고칠 점을 적거나, 원하는 문장을 그대로 써 주세요"></textarea><div class="row"><button class="btn main">저장</button><button type="button" class="btn">닫기</button></div>`;
+  $(".under", li).append(box); $("textarea", box).focus();
+  $("button[type=button]", box).onclick = () => box.remove();
+  box.onsubmit = (ev) => { ev.preventDefault(); const text = $("textarea", box).value.trim(); if (!text) return;
+    pending.notes.push({ key: crypto.randomUUID(), line: li.dataset.line, text, done: false, at: new Date().toISOString() }); keep(); box.remove(); paint(); sync().then(() => toast(online ? "메모를 저장했어요." : "인터넷 연결이 안 돼 이 브라우저에 보관했어요.")); };
+}
+function choose(patch) { pick = { ...pick, ...patch }; pending.pick = pick; keep(); paint(); sync(); }
+
+// Only the notes, counter and buttons are redrawn, so a half-typed note is never lost.
+function paint() {
+  const all = [...notes, ...pending.notes.filter((n) => !notes.some((r) => same(r, n))).map((n) => ({ ...n, wait: true }))].sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  $$(".ln").forEach((li) => {
+    const x = answered[li.dataset.line], mine = all.filter((n) => n.line === li.dataset.line);
+    $(".ns", li).innerHTML = (x ? `<div class="note done"><div class="txt">${esc(x.note)}</div><div class="foot"><span>${esc(x.reply)}</span></div></div>` : "") + mine.map((n) =>
+      `<div class="note ${n.done ? "done" : ""}"><div class="txt">${esc(n.text)}</div><div class="foot"><span class="${n.wait ? "fail" : ""}">${n.wait ? "아직 서버에 저장되지 않음" : n.done ? "반영됨" + (n.reply ? " · " + esc(n.reply) : "") : "저장됨"}</span>${n.done ? "" : `<button data-del="${n.key}">삭제</button>`}</div></div>`).join("");
+  });
+  $$("[data-del]").forEach((b) => b.onclick = async () => {
+    if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "정말 삭제"; return; }
+    const k = b.dataset.del, waiting = pending.notes.some((n) => n.key === k);
+    if (waiting) { pending.notes = pending.notes.filter((n) => n.key !== k); keep(); }
+    else try { await api("notes/" + k, "DELETE"); notes = notes.filter((n) => n.key !== k); } catch (e) { toast("삭제하지 못했어요."); }
+    paint();
+  });
+  const open = all.filter((n) => !n.done).length;
+  $("#count").textContent = open ? `메모 ${open}개` : "제목·결정으로";
+  $$("[data-title]").forEach((b) => b.setAttribute("aria-pressed", pick.title === +b.dataset.title));
+  $$("[data-v]").forEach((b) => b.setAttribute("aria-pressed", pick.verdict === b.dataset.v));
+  $("#saved").textContent = online === null ? "저장소에 연결하고 있어요." : online ? "메모와 선택은 자동으로 저장됩니다. 다 보시면 채팅에 “봤어”라고만 해 주세요."
+    : "지금 저장소에 연결되지 않아 이 브라우저에만 보관하고 있어요. 연결되면 자동으로 올립니다.";
 }
 function md() {
-  const out = [`[${DATA.film} 대본 검수 · ${DATA.draft}]`];
-  DATA.acts.forEach((a) => { const v = state.verdicts[a.id]; out.push(`- ${a.name}: ${v === "ok" ? "통과" : v === "fix" ? "수정 필요" : "미정"}`); });
-  if (state.title != null) out.push(`- 제목 ${state.title + 1}번 ${DATA.ko_titles ? DATA.ko_titles[state.title] + " / " : ""}${DATA.titles[state.title]}`);
-  const open = state.notes.filter((n) => !n.done);
-  if (open.length) { out.push("", "메모"); open.sort((x, y) => x.line.localeCompare(y.line)).forEach((n) => { const l = lineById(n.line); out.push(`- ${n.line} [${n.cat}] ${l?.ko ? l.ko + " / " : ""}"${l ? l.text : ""}" → ${n.text}`); }); }
+  const out = [`[${DATA.film} 대본 검수 · ${DATA.draft}]`, `- 결정: ${pick.verdict === "ok" ? "통과" : pick.verdict === "fix" ? "수정 필요" : "미정"}`];
+  if (pick.title != null) out.push(`- 제목 ${pick.title + 1}번 ${DATA.ko_titles ? DATA.ko_titles[pick.title] + " / " : ""}${DATA.titles[pick.title]}`);
+  [...notes, ...pending.notes].filter((n) => !n.done).sort((a, b) => a.line.localeCompare(b.line)).forEach((n) => { const l = byId[n.line] || {}; out.push(`- ${n.line} ${l.ko ? l.ko + " / " : ""}${l.text || ""} → ${n.text}`); });
   return out.join("\n");
 }
-async function copy(s, m) { try { await navigator.clipboard.writeText(s); toast(m); } catch (e) { const t = document.createElement("textarea"); t.value = s; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); toast(m); } }
-load(); render();
+build(); paint(); sync();
+setInterval(() => { if (!document.hidden && !$(".note [data-armed]")) sync(); }, 20000);
+window.addEventListener("online", sync);
 </script>
 </body>
 </html>
